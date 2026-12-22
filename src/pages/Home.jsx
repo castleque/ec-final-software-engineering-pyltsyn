@@ -30,7 +30,7 @@ function Home() {
       </section>
 
       <section className="section">
-        <h2>Почему стоит учиться здесь</h2>
+        <h2>Почему стоит учиться здесь?</h2>
         <div className="cards">
           {reasons.map((reason) => (
             <Card key={reason.id} title={reason.title} subtitle={reason.text} />
