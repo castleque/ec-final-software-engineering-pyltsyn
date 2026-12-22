@@ -739,21 +739,21 @@ a {
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
   background: var(--blue-soft);
   color: var(--blue);
 }
 
 .topics h3 {
   margin: 0;
-  font-size: 18px;
+  font-size: 20px;
 }
 
 .topics p {
   margin: 2px 0 0;
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.45;
 }
 
@@ -779,22 +779,22 @@ a {
   }
 
   .topic-icon {
-    width: 60px;
-    height: 60px;
-    border-radius: 16px;
+    width: clamp(60px, 4.9vw, 84px);
+    height: clamp(60px, 4.9vw, 84px);
+    border-radius: 20px;
   }
 
   .topic-icon svg {
-    width: 28px;
-    height: 28px;
+    width: 46%;
+    height: 46%;
   }
 
   .topics h3 {
-    font-size: clamp(18px, 1.4vw, 23px);
+    font-size: clamp(18px, 1.6vw, 28px);
   }
 
   .topics p {
-    font-size: 17px;
+    font-size: clamp(16px, 1.2vw, 21px);
   }
 }
 
