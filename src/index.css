@@ -369,6 +369,65 @@ main {
   background: var(--surface);
 }
 
+/* Название направления и стрелки, которые его переключают */
+.roadmap-program {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 28px;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--dark);
+  color: var(--on-dark);
+  text-align: center;
+}
+
+.roadmap-program p {
+  margin: 0 0 2px;
+  font-size: 15px;
+}
+
+.roadmap-program h2 {
+  margin: 0;
+  font-size: clamp(20px, 3vw, 28px);
+  color: #ffffff;
+}
+
+.roadmap-program button {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--dark);
+  cursor: pointer;
+}
+
+.roadmap-program button:hover {
+  background: var(--blue-soft);
+}
+
+.roadmap-program button:focus-visible {
+  outline-color: #ffffff;
+}
+
+@media (max-width: 600px) {
+  .roadmap-program {
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .roadmap-program button {
+    width: 44px;
+    height: 44px;
+  }
+}
+
 .roadmap-top {
   display: flex;
   align-items: center;
@@ -376,7 +435,7 @@ main {
   margin-bottom: 24px;
 }
 
-.roadmap-top h2 {
+.roadmap-top h3 {
   margin: 0;
   font-size: 28px;
 }
@@ -1458,7 +1517,7 @@ html {
 }
 
 .semesters .semester-goal {
-  margin: 8px 0 20px;
+  margin: 8px 0 4px;
   color: var(--ink);
   font-size: 17px;
 }
@@ -1466,7 +1525,7 @@ html {
 .subjects {
   display: grid;
   gap: 10px;
-  margin: 0 0 20px;
+  margin: 16px 0 20px;
   padding: 0;
   list-style: none;
 }

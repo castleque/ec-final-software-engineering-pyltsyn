@@ -19,13 +19,6 @@ function Plan() {
       </div>
 
       <Roadmap />
-
-      <p className="plan-source">
-        {plan.source}{' '}
-        <a href="https://college.edu.kg/academics/software-engineering">
-          college.edu.kg/academics/software-engineering
-        </a>
-      </p>
     </>
   )
 }

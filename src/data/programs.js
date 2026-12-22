@@ -6,6 +6,7 @@ import { semesters as softwareSemesters } from './semesters.js'
 export const programs = [
   {
     id: 'software-engineering',
+    source: 'college.edu.kg/academics/software-engineering',
     en: 'Software Engineering',
     summary:
       'Проектирование, разработка, тестирование и поддержка масштабируемых систем. Git, код-ревью, командная работа и управление проектами.',
@@ -38,6 +39,7 @@ export const programs = [
   },
   {
     id: 'cyber-security',
+    source: 'college.edu.kg/academics/cyber-security',
     en: 'Cyber Security',
     summary:
       'Этичный хакинг, сетевая безопасность, криптография и управление рисками — на реальных кейсах и в лабораторных условиях.',
@@ -119,6 +121,7 @@ export const programs = [
   },
   {
     id: 'management',
+    source: 'college.edu.kg/academics/management-in-it',
     en: 'Management in IT',
     summary:
       'Управление командами, проектами и бизнес-процессами. Лидерство, коммуникация и анализ результатов.',
@@ -201,6 +204,7 @@ export const programs = [
   },
   {
     id: 'design',
+    source: 'college.edu.kg/academics/industrial-design',
     en: 'Industrial Design',
     summary:
       'Графический и цифровой дизайн, брендинг и UX/UI. Решения, ориентированные на человека.',
@@ -276,6 +280,7 @@ export const programs = [
   },
   {
     id: 'marketing',
+    source: 'college.edu.kg/academics/marketing',
     en: 'Marketing',
     summary:
       'Цифровой маркетинг, социальные сети, построение бренда и поведение потребителей.',
