@@ -36,7 +36,7 @@ function Home() {
 
       <section className="section">
         <h2>{home.reasonsTitle}</h2>
-        <div className="cards photo-cards">
+        <div className="cards photo-cards swipe">
           {text.reasons.map((reason) => (
             <Card
               key={reason.id}
@@ -51,7 +51,7 @@ function Home() {
 
       <section className="section">
         <h2>{home.programsTitle}</h2>
-        <div className="programs">
+        <div className="programs swipe">
           {programs.map((program) => (
             <ProgramCard
               key={program.id}

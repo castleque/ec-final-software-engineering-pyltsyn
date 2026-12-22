@@ -1866,3 +1866,30 @@ html {
   font-size: 15px;
 }
 
+/* На телефоне карточки стоят в ряд, их листают пальцем вправо */
+@media (max-width: 700px) {
+  .section .swipe {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    /* Видно край следующей карточки: понятно, что ряд листается */
+    grid-auto-columns: 82%;
+    gap: 14px;
+    margin-inline: calc(-1 * var(--side));
+    padding: 4px var(--side) 8px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--side);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .section .swipe::-webkit-scrollbar {
+    display: none;
+  }
+
+  .swipe > * {
+    scroll-snap-align: start;
+    /* Один взмах — одна карточка */
+    scroll-snap-stop: always;
+  }
+}
