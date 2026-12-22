@@ -1,7 +1,6 @@
-import { ArrowRight } from 'lucide-react'
-import { Link } from 'react-router'
 import Card from '../components/Card.jsx'
 import ProgramRow from '../components/ProgramRow.jsx'
+import TextLink from '../components/TextLink.jsx'
 import { programs } from '../data/programs.js'
 import { useLanguage } from '../i18n/language.js'
 
@@ -49,12 +48,8 @@ function About() {
           <p>{about.studyText}</p>
           <p>{about.studySubjects}</p>
           <div className="study-links">
-            <Link to="/plan" className="button-blue">
-              {about.studyPlan} <ArrowRight size={20} aria-hidden="true" />
-            </Link>
-            <Link to="/technologies" className="button-blue">
-              {about.studyTechnologies} <ArrowRight size={20} aria-hidden="true" />
-            </Link>
+            <TextLink to="/plan">{about.studyPlan}</TextLink>
+            <TextLink to="/technologies">{about.studyTechnologies}</TextLink>
           </div>
         </div>
       </section>

@@ -717,22 +717,10 @@ a {
 
 .study-links {
   display: grid;
-  gap: 12px;
-  margin-top: 28px;
-}
-
-/* Текст кнопки слева, стрелка у правого края */
-.study-links .button-blue {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  justify-self: stretch;
-  gap: 16px;
-  padding: 18px 24px;
-}
-
-.study-links svg {
-  flex-shrink: 0;
+  gap: 8px;
+  justify-items: start;
+  margin-top: 20px;
+  font-size: clamp(18px, 1.4vw, 22px);
 }
 
 @media (min-width: 800px) {
@@ -951,15 +939,45 @@ a {
     transform 0.3s ease;
 }
 
+/* Ссылка без блока: чёрный жирный текст */
+.text-link {
+  display: inline-block;
+  padding: 8px 0;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Стрелка по середине строки */
+.text-link .slide-arrow {
+  top: calc((1lh - 22px) / 2);
+}
+
+.text-link:hover .slide-text,
+.text-link:focus-visible .slide-text,
 .link-card:hover .slide-text,
 .link-card:focus-within .slide-text {
   transform: translateX(30px);
 }
 
+.text-link:hover .slide-arrow,
+.text-link:focus-visible .slide-arrow,
 .link-card:hover .slide-arrow,
 .link-card:focus-within .slide-arrow {
   opacity: 1;
   transform: none;
+}
+
+/* На телефоне навести нельзя: у ссылок без блока стрелка видна всегда */
+@media (hover: none) {
+  .text-link .slide-text {
+    transform: translateX(30px);
+  }
+
+  .text-link .slide-arrow {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1585,7 +1603,11 @@ html {
   margin: 0 0 8px;
 }
 
-.quiz-card .button:focus-visible {
+.quiz-card .text-link {
+  color: #ffffff;
+}
+
+.quiz-card .text-link:focus-visible {
   outline-color: #ffffff;
 }
 
