@@ -58,7 +58,7 @@ function Roadmap() {
     return second.offsetLeft - first.offsetLeft
   }
 
-  // Новое направление открывается на том курсе, который выбран
+  // Ставим ленту на выбранный курс. После смены направления это всегда первый
   useEffect(() => {
     const saved = Number(localStorage.getItem('course')) || 1
     track.current.scrollLeft = (saved - 1) * 2 * getStep()
@@ -90,7 +90,10 @@ function Roadmap() {
   // step: 1 — вперёд, -1 — назад. После последнего снова идёт первое
   function changeProgram(step) {
     setIndex((index + step + programs.length) % programs.length)
-    setCurrent((course - 1) * 2)
+    // Другое направление начинаем с начала: первый курс, первый семестр
+    target.current = null
+    setCourse(1)
+    setCurrent(0)
   }
 
   return (

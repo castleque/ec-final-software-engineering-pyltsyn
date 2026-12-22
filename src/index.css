@@ -2860,6 +2860,87 @@ html {
   }
 }
 
+/* На телефоне семестр целиком помещается на экран:
+   остаются названия предметов, пояснения к ним видны на компьютере */
+@media (max-width: 700px) {
+  .cards.plan-facts {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .plan-facts .card {
+    padding: 16px;
+  }
+
+  .plan-facts .card h2 {
+    font-size: 22px;
+  }
+
+  .plan-facts .card p {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  .roadmap {
+    --edge: 18px;
+    padding: 14px var(--edge) 18px;
+    /* Якорь и прокрутка не прячут блок под шапкой */
+    scroll-margin-top: 88px;
+  }
+
+  .roadmap-program {
+    margin-bottom: 8px;
+  }
+
+  .roadmap-top {
+    margin-bottom: 8px;
+  }
+
+  .roadmap-top h3 {
+    font-size: 24px;
+  }
+
+  .roadmap-buttons button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .semester-dots {
+    margin-bottom: 12px;
+  }
+
+  .semesters .semester h3 {
+    font-size: 21px;
+  }
+
+  .semesters .semester-number {
+    margin: 0;
+    font-size: 15px;
+  }
+
+  .semesters .semester-goal,
+  .semesters .semester-result {
+    margin: 4px 0 0;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .subjects {
+    gap: 6px;
+    margin: 12px 0;
+  }
+
+  .subjects li {
+    padding: 8px 12px;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  .subjects span {
+    display: none;
+  }
+}
+
 /* Белая дымка справа подсказывает, что ряд листается дальше.
    Пока листают и на последней карточке её нет, это решает SwipeHint.jsx */
 @property --more {
@@ -2874,6 +2955,11 @@ html {
     --more: 76px;
     mask-image: linear-gradient(to left, transparent, #000000 var(--more));
     transition: --more 0.3s ease;
+  }
+
+  /* Край следующего семестра узкий, дымка не заходит на открытый */
+  .semesters {
+    --more: 46px;
   }
 
   [data-hint='none'] {
