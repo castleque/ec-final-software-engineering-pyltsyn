@@ -1,7 +1,7 @@
 import TextLink from './TextLink.jsx'
 
 // Четыре шага поступления: что сделать и что для этого нужно
-function AdmissionSteps({ steps, applyText, askText }) {
+function AdmissionSteps({ steps, applyText, askText, askShort }) {
   return (
     <>
       <ol className="admission-steps">
@@ -23,7 +23,11 @@ function AdmissionSteps({ steps, applyText, askText }) {
         <a className="button-blue" href="https://college.edu.kg/admissions">
           {applyText}
         </a>
-        <TextLink to="/contacts">{askText}</TextLink>
+        {/* На телефоне текст короче, чтобы обе кнопки встали в одну строку */}
+        <TextLink to="/contacts">
+          <span className="ask-full">{askText}</span>
+          <span className="ask-short">{askShort}</span>
+        </TextLink>
       </div>
     </>
   )

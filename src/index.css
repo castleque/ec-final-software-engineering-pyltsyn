@@ -1146,6 +1146,24 @@ a {
   color: #ffffff;
 }
 
+/* На телефоне логотип стоит под текстом, поэтому виден целиком */
+@media (max-width: 600px) {
+  .mission article {
+    padding-bottom: calc(33vw + 8px);
+  }
+
+  .mission-logo {
+    right: -10px;
+    bottom: -12px;
+    width: 56%;
+    color: #1f3350;
+  }
+
+  .mission article + article .mission-logo {
+    color: #2d74b0;
+  }
+}
+
 @media (min-width: 800px) {
   .mission {
     grid-template-columns: 1fr 1fr;
@@ -2317,6 +2335,41 @@ a.button-blue {
   gap: 12px 16px;
   align-items: center;
   margin-top: 24px;
+}
+
+.ask-short {
+  display: none;
+}
+
+/* На телефоне обе кнопки рядом, одинаковой ширины */
+@media (max-width: 600px) {
+  .admission-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .admission-actions a {
+    justify-self: stretch;
+    padding: 14px 8px;
+    text-align: center;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  .ask-full {
+    display: none;
+  }
+
+  .ask-short {
+    display: inline;
+  }
+}
+
+@media (max-width: 340px) {
+  .admission-actions a {
+    font-size: 15px;
+  }
 }
 
 @media (max-width: 1000px) {

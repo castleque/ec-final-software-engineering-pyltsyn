@@ -72,6 +72,7 @@ function Home() {
           steps={text.admissionSteps}
           applyText={home.applyOnline}
           askText={home.askQuestion}
+          askShort={text.contacts.ask}
         />
       </section>
 
