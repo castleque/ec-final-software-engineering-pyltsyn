@@ -25,7 +25,6 @@ function About() {
               id={program.id}
               en={program.en}
               image={program.image}
-              lightImage={program.lightImage}
               title={text.programs[program.id]?.title ?? program.title}
               summary={text.programs[program.id]?.summary ?? program.summary}
               tags={text.programs[program.id]?.tags ?? program.tags}
