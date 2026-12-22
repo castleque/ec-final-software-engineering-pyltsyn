@@ -127,7 +127,7 @@ export const pagesEn = {
     benefitsTitle: 'Benefits for both sides',
     partnersTitle: 'Partner companies',
     partnersText: 'The college has 62 partner companies. Here are some of them.',
-    storiesTitle: 'Student stories',
+    storiesTitle: 'Student story',
     storyName: 'Aizhan Turdubaeva',
     story: '“E|C gave me more than a diploma: confidence, a strong team and my first real project. I already work as a designer, and my journey is only beginning.”',
     storyAuthor: 'Aizhan Turdubaeva, Design program, class of 2025',
