@@ -1092,7 +1092,7 @@ button:active,
   button,
   .slide-text,
   .slide-arrow,
-  .program-links svg,
+  .program-plan-link svg,
   .roadmap-program button svg {
     transition: none;
   }
@@ -1782,8 +1782,9 @@ html {
 }
 
 .program-label {
-  margin: 0 0 4px;
-  color: var(--ink);
+  margin: 0 0 8px;
+  color: var(--text);
+  font-weight: 500;
 }
 
 .program-row h3 {
@@ -1793,38 +1794,54 @@ html {
 }
 
 .program-summary {
-  margin: 0 0 28px;
-  color: var(--ink);
+  margin: 0 0 20px;
   font-size: clamp(17px, 1.3vw, 21px);
 }
 
-.program-links a {
+.program-tags {
   display: flex;
-  gap: 16px;
-  align-items: center;
-  justify-content: space-between;
-  padding: 18px 8px 18px 0;
-  border-top: 1px solid #a9b6c6;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.program-tags li {
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: var(--blue-soft);
   color: var(--ink);
-  font-size: clamp(17px, 1.2vw, 19px);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.program-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+}
+
+.program-actions .button-blue,
+.program-plan-link {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.program-plan-link {
+  color: var(--ink);
+  font-weight: 700;
   text-decoration: none;
 }
 
-.program-links a:last-child {
-  border-bottom: 1px solid #a9b6c6;
+.program-plan-link svg {
+  transition: transform 0.3s ease;
 }
 
-.program-links svg {
-  flex: none;
-  transition: transform 0.25s ease;
-}
-
-.program-links a:is(:hover, :focus-visible) {
-  color: var(--blue);
-}
-
-.program-links a:is(:hover, :focus-visible) svg {
-  transform: translateX(8px);
+.program-plan-link:hover svg {
+  transform: translateY(5px);
 }
 
 @media (min-width: 800px) {

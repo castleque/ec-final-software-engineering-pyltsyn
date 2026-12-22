@@ -1,9 +1,9 @@
 import { Link } from 'react-router'
-import { ArrowRight } from 'lucide-react'
+import { ArrowDown } from 'lucide-react'
+import SlideTitle from './SlideTitle.jsx'
 
-// Направление: большое квадратное фото с одной стороны, открытый текст с другой.
-// Ссылки — строки между тонкими линиями, стрелка справа
-function ProgramRow({ id, en, title, image, summary, moreText, planText }) {
+// Большой блок направления: картинка с одной стороны, текст с другой
+function ProgramRow({ id, en, title, image, summary, tags, moreText, planText }) {
   return (
     <article className="program-row">
       <img src={image} alt="" width="900" height="600" loading="lazy" />
@@ -11,14 +11,17 @@ function ProgramRow({ id, en, title, image, summary, moreText, planText }) {
         <p className="program-label">{en}</p>
         <h3>{title}</h3>
         <p className="program-summary">{summary}</p>
-        <div className="program-links">
-          <Link to={`/programs/${id}`} aria-label={`${moreText}: ${title}`}>
-            {moreText}
-            <ArrowRight size={22} aria-hidden="true" />
+        <ul className="program-tags">
+          {tags.map((tag) => (
+            <li key={tag}>{tag}</li>
+          ))}
+        </ul>
+        <div className="program-actions">
+          <Link to={`/programs/${id}`} className="button-blue">
+            <SlideTitle>{moreText}</SlideTitle>
           </Link>
-          <Link to={`/programs/${id}#plan`} aria-label={`${planText}: ${title}`}>
-            {planText}
-            <ArrowRight size={22} aria-hidden="true" />
+          <Link to={`/programs/${id}#plan`} className="program-plan-link">
+            {planText} <ArrowDown size={16} aria-hidden="true" />
           </Link>
         </div>
       </div>
