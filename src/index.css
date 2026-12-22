@@ -2881,11 +2881,27 @@ html {
     line-height: 1.35;
   }
 
+  /* Каждый семестр — отдельная белая карточка, общей подложки нет */
   .roadmap {
-    --edge: 18px;
-    padding: 14px var(--edge) 18px;
-    /* Якорь и прокрутка не прячут блок под шапкой */
-    scroll-margin-top: 88px;
+    --edge: var(--side);
+    margin-top: 24px;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .semesters {
+    /* Место для тени карточек */
+    margin-bottom: -28px;
+    padding-block: 4px 36px;
+  }
+
+  .semester {
+    padding: 16px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
   }
 
   .roadmap-program {
@@ -2903,6 +2919,10 @@ html {
   .roadmap-buttons button {
     width: 44px;
     height: 44px;
+  }
+
+  .roadmap-buttons button:not(.active) {
+    background: var(--surface);
   }
 
   .semester-dots {
@@ -2923,6 +2943,10 @@ html {
     margin: 4px 0 0;
     font-size: 15px;
     line-height: 1.4;
+  }
+
+  .semesters .semester-result {
+    margin-top: auto;
   }
 
   .subjects {

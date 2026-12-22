@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { programs } from '../data/programs.js'
 import { useLanguage } from '../i18n/language.js'
+import { semesterTexts } from '../i18n/semesterTexts.js'
 import { subjectTexts } from '../i18n/subjects.js'
 
 const courses = [1, 2]
@@ -17,6 +18,8 @@ function getSemesters(program, text, language) {
   const semesters = text.programDetails[program.id]?.semesters ?? program.semesters
   return semesters.map((semester, semesterIndex) => ({
     ...semester,
+    // Описание и итог семестра
+    ...semesterTexts[language][program.id][semesterIndex],
     course: semester.id <= 2 ? 1 : 2,
     subjects: semester.subjects.map((name, subjectIndex) => ({
       name,
