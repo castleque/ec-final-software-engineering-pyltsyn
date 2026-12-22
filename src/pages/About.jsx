@@ -1,13 +1,14 @@
 import { Link } from 'react-router'
-import Card from '../components/Card.jsx'
 import Logo from '../components/Logo.jsx'
-import Points from '../components/Points.jsx'
 import ProgramCard from '../components/ProgramCard.jsx'
-import QuizCard from '../components/QuizCard.jsx'
 import SlideTitle from '../components/SlideTitle.jsx'
 import TextLink from '../components/TextLink.jsx'
+import Tile from '../components/Tile.jsx'
 import { programs } from '../data/programs.js'
 import { useLanguage } from '../i18n/language.js'
+
+// Первый и последний навык — широкие цветные блоки
+const skillStyles = { 1: 'wide dark', 6: 'wide blue' }
 
 function About() {
   const { text } = useLanguage()
@@ -16,7 +17,7 @@ function About() {
   return (
     <>
       <title>{`${about.title} | ${text.college}`}</title>
-      {/* Верх, цифры и карточки направлений такие же, как на главной */}
+      {/* Верх такой же, как на главной */}
       <section className="hero">
         <Logo className="hero-logo" />
         <div className="hero-content">
@@ -29,9 +30,10 @@ function About() {
         </div>
       </section>
 
+      {/* Наше направление — большой блок, остальные четыре вокруг него */}
       <section className="section">
         <h2>{about.programsTitle}</h2>
-        <div className="programs swipe">
+        <div className="mosaic mosaic-programs">
           {programs.map((program) => (
             <ProgramCard
               key={program.id}
@@ -42,58 +44,67 @@ function About() {
               more={home.more}
             />
           ))}
-          <QuizCard title={home.chooseTitle} text={home.chooseText} buttonText={home.takeQuiz} />
         </div>
       </section>
 
-      <section className="section">
-        <h2>{about.factsTitle}</h2>
-        <div className="stats facts">
-          {text.facts.map((fact) => (
-            <Card key={fact.id} title={fact.title} subtitle={fact.text} />
-          ))}
-        </div>
-      </section>
-
-      {/* Фото слева, справа заголовок, короткий текст и кнопки */}
-      <section className="section study">
+      <section className="section mosaic mosaic-study">
         <img src="/students/coding.jpg" alt="" width="1500" height="1000" loading="lazy" />
-        <div className="study-text">
+        <div className="tile blue">
           <h2>{about.studyTitle}</h2>
-          <p>{about.studyText}</p>
+          <p className="tile-lead">{about.studyText}</p>
           <p>{about.studySubjects}</p>
-          <div className="study-links">
-            <Link to="/plan" className="button-blue">
+          <div className="tile-links">
+            <Link to="/plan" className="button">
               <SlideTitle>{about.studyPlan}</SlideTitle>
             </Link>
             <TextLink to="/technologies">{about.studyTechnologies}</TextLink>
           </div>
         </div>
+        <div className="mosaic-facts">
+          {text.facts.map((fact) => (
+            <Tile key={fact.id} title={fact.title} text={fact.text} className="number" />
+          ))}
+        </div>
       </section>
 
       <section className="section">
         <h2>{about.skillsTitle}</h2>
-        <Points items={text.skills} />
+        <div className="mosaic mosaic-skills">
+          {text.skills.map((skill) => (
+            <Tile
+              key={skill.id}
+              title={skill.title}
+              text={skill.text}
+              className={skillStyles[skill.id]}
+            />
+          ))}
+        </div>
       </section>
 
-      <section className="section">
-        {/* То же расположение, но фото справа */}
-        <div className="study photo-right">
-          <img src="/students/college.jpg" alt="" width="1500" height="1000" loading="lazy" />
-          <div className="study-text">
-            <h2>{about.collegeTitle}</h2>
-            <p>{about.collegeText}</p>
-          </div>
+      <section className="section mosaic mosaic-college">
+        <div className="tile">
+          <h2>{about.collegeTitle}</h2>
+          <p>{about.collegeText}</p>
         </div>
-        <Points items={text.history} />
+        <img src="/students/college.jpg" alt="" width="1500" height="1000" loading="lazy" />
+        {text.history.map((item) => (
+          <Tile key={item.id} title={item.title} text={item.text} className="number" />
+        ))}
       </section>
 
       <section className="section">
         <h2>{about.missionTitle}</h2>
-        <Points
-          columns={2}
-          items={text.mission.map(({ id, label, title, text }) => ({ id, title: label, lead: title, text }))}
-        />
+        <div className="mosaic mosaic-mission">
+          {text.mission.map((item) => (
+            <Tile
+              key={item.id}
+              title={item.label}
+              lead={item.title}
+              text={item.text}
+              className={item.id === 1 ? 'dark' : 'light'}
+            />
+          ))}
+        </div>
       </section>
     </>
   )
