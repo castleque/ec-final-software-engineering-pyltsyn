@@ -10,6 +10,7 @@
   --dark-soft: #16263f;
   --on-dark: #c3cede;
   --radius: 24px;
+  --shadow: 0 2px 4px rgb(16 40 80 / 0.03), 0 10px 28px rgb(16 40 80 / 0.07);
   --pad: 24px;
   --gap: 16px;
   --width: 1440px;
@@ -338,6 +339,23 @@ main {
   outline-color: #ffffff;
 }
 
+/* Мягкая тень у всех белых блоков, как в приложении колледжа */
+.card,
+.point,
+.roadmap,
+.techs,
+.partners li,
+.media-card,
+.faq-item,
+.quiz,
+.quote,
+.admission-step,
+.program-card,
+.program-semesters article,
+.program-row:nth-child(even) {
+  box-shadow: var(--shadow);
+}
+
 /* Карточки */
 .cards {
   display: grid;
@@ -382,6 +400,7 @@ main {
 .photo-cards .card {
   padding: 0;
   background: none;
+  box-shadow: none;
 }
 
 .section .photo-cards .card h2 {
@@ -1886,6 +1905,7 @@ html {
     grid-template-columns: 1fr;
     padding: 0;
     background: none;
+    box-shadow: none;
   }
 
   .program-rows {
@@ -1982,7 +2002,9 @@ html {
     grid-auto-columns: 82%;
     gap: 14px;
     margin-inline: calc(-1 * var(--side));
-    padding: 4px var(--side) 8px;
+    /* Снизу место для тени, чтобы прокрутка её не обрезала */
+    margin-bottom: -32px;
+    padding: 4px var(--side) 40px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-padding-inline: var(--side);
