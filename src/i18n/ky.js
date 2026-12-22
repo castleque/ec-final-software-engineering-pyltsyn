@@ -1,11 +1,12 @@
+import { catalogKy } from './catalog.ky.js'
 import { pagesKy } from './pages.ky.js'
 
 // TODO: кыргызский перевод должен проверить носитель языка
 export const ky = {
   ...pagesKy,
+  ...catalogKy,
   college: 'E|C инженердик колледжи',
   footer: 'Инженердик колледж, «Программалык инженерия» багыты',
-  onlyRussian: 'Бул барак азырынча орус тилинде гана жеткиликтүү.',
   language: 'Сайттын тили',
   openMenu: 'Менюну ачуу',
   closeMenu: 'Менюну жабуу',

@@ -185,14 +185,6 @@ main {
   font-weight: 500;
 }
 
-.language-notice {
-  margin: 0 0 24px;
-  padding: 12px 20px;
-  border-radius: 14px;
-  background: var(--blue-soft);
-  color: var(--ink);
-}
-
 @media (max-width: 600px) {
   .language-top {
     display: none;

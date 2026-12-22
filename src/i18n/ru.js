@@ -2,12 +2,12 @@ import { stats, reasons, admissionSteps, facts, skills, mission, history } from 
 import { professions, benefits, internshipSteps } from '../data/careers.js'
 import { semesters } from '../data/semesters.js'
 import { faq } from '../data/faq.js'
+import { questions, results } from '../data/quiz.js'
 
 // Русский — основной язык: данные берём из src/data
 export const ru = {
   college: 'Инженерный колледж E|C',
   footer: 'Инженерный колледж, направление «Программная инженерия»',
-  onlyRussian: '',
   language: 'Язык сайта',
   openMenu: 'Открыть меню',
   closeMenu: 'Закрыть меню',
@@ -138,6 +138,48 @@ export const ru = {
     },
   },
   faq,
+  technologiesPage: {
+    title: 'Технологии',
+    lead: 'Языки и инструменты, которые изучают на направлении, и для чего нужен каждый.',
+  },
+  teachersPage: {
+    title: 'Преподаватели',
+    lead: 'Кто ведёт занятия у первого курса программной инженерии.',
+  },
+  projectsPage: {
+    title: 'Проекты студентов',
+    lead: 'Каждый семестр — командный проект с задачей от компании-партнёра. К выпуску у студента 4 проекта в портфолио.',
+  },
+  newsPage: {
+    menuTitle: 'Новости',
+    title: 'Новости и события',
+    back: '← Все новости',
+    source: 'Новость на сайте колледжа',
+  },
+  quiz: {
+    menuTitle: 'Тест',
+    title: 'Подходит ли вам программирование?',
+    lead: 'Семь коротких вопросов. Выбирайте ответ, который больше похож на вас.',
+    step: (number, total) => `Вопрос ${number} из ${total}`,
+    result: (score, max) => `Результат: ${score} из ${max}`,
+    apply: 'Как поступить',
+    again: 'Пройти ещё раз',
+    questions,
+    results,
+  },
+  programPage: {
+    back: 'Все направления',
+    facts: ['70% практики', 'Очно, Бишкек', 'Диплом государственного образца'],
+    features: 'Чему вы научитесь',
+    careers: 'Кем можно работать',
+  },
+  // Русские записи целиком лежат в src/data, поэтому переводов здесь нет
+  technologies: {},
+  teachers: {},
+  projects: {},
+  projectCategories: {},
+  news: {},
+  programDetails: {},
   notFound: {
     title: 'Страница не найдена',
     heading: '404: такой страницы нет',

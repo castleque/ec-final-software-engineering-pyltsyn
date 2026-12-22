@@ -1,4 +1,4 @@
-import { Routes, Route, useLocation } from 'react-router'
+import { Routes, Route } from 'react-router'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import ScrollToTop from './components/ScrollToTop.jsx'
@@ -17,22 +17,14 @@ import QuizPage from './pages/QuizPage.jsx'
 import NotFound from './pages/NotFound.jsx'
 import { useLanguage } from './i18n/language.js'
 
-// Страницы, которые пока есть только на русском
-const russianPages = ['/technologies', '/teachers', '/projects', '/news', '/programs', '/quiz']
-
 function App() {
-  const { language, text } = useLanguage()
-  const { pathname } = useLocation()
-  const onlyRussian = russianPages.some((page) => pathname.startsWith(page))
+  const { text } = useLanguage()
 
   return (
     <>
       <ScrollToTop />
       <Header title="Engineering College" />
-      <main lang={onlyRussian ? 'ru' : language}>
-        {onlyRussian && language !== 'ru' && (
-          <p className="language-notice" lang={language}>{text.onlyRussian}</p>
-        )}
+      <main>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />

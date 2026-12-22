@@ -1,8 +1,12 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { questions, results } from '../data/quiz.js'
+import { useLanguage } from '../i18n/language.js'
 
 function Quiz() {
+  const { text } = useLanguage()
+  const { quiz } = text
+  const { questions, results } = quiz
+
   // Номер текущего вопроса и сумма баллов
   const [current, setCurrent] = useState(0)
   const [score, setScore] = useState(0)
@@ -25,15 +29,15 @@ function Quiz() {
 
     return (
       <section className="quiz">
-        <p className="quiz-step">Результат: {score} из {questions.length * 2}</p>
+        <p className="quiz-step">{quiz.result(score, questions.length * 2)}</p>
         <h2>{result.title}</h2>
         <p>{result.text}</p>
         <div className="quiz-next">
           <Link to="/#admission" className="button-blue">
-            Как поступить
+            {quiz.apply}
           </Link>
           <button type="button" className="button-light" onClick={restart}>
-            Пройти ещё раз
+            {quiz.again}
           </button>
         </div>
       </section>
@@ -45,7 +49,7 @@ function Quiz() {
   return (
     <section className="quiz">
       <p className="quiz-step">
-        Вопрос {current + 1} из {questions.length}
+        {quiz.step(current + 1, questions.length)}
       </p>
       <div className="quiz-progress">
         <span style={{ width: `${(current / questions.length) * 100}%` }}></span>

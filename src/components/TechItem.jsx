@@ -6,7 +6,7 @@ function TechItem({ icon: Icon, name, purpose, semester }) {
       </span>
       <h2>{name}</h2>
       <p>{purpose}</p>
-      <span className="tech-semester">{semester} семестр</span>
+      <span className="tech-semester">{semester}</span>
     </li>
   )
 }

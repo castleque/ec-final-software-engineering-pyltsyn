@@ -1,21 +1,27 @@
 import { Link, useParams } from 'react-router'
 import { programs } from '../data/programs.js'
+import { useLanguage } from '../i18n/language.js'
 import NotFound from './NotFound.jsx'
 
 function ProgramPage() {
+  const { text } = useLanguage()
+  const { programPage } = text
   // id направления берётся из адреса /programs/:id
   const { id } = useParams()
-  const program = programs.find((item) => item.id === id)
+  const found = programs.find((item) => item.id === id)
 
-  if (!program) {
+  if (!found) {
     return <NotFound />
   }
 
+  // Перевод заменяет русские тексты, картинка остаётся общей
+  const program = { ...found, ...text.programs[id], ...text.programDetails[id] }
+
   return (
     <>
-      <title>{`${program.title} | Инженерный колледж E|C`}</title>
+      <title>{`${program.title} | ${text.college}`}</title>
       <Link to="/" className="back-link">
-        Все направления
+        {programPage.back}
       </Link>
 
       <section className="program-hero">
@@ -23,19 +29,19 @@ function ProgramPage() {
           <h1>{program.title}</h1>
           <p className="lead">{program.lead}</p>
           <ul className="program-facts">
-            <li>70% практики</li>
-            <li>Очно, Бишкек</li>
-            <li>Диплом государственного образца</li>
+            {programPage.facts.map((fact) => (
+              <li key={fact}>{fact}</li>
+            ))}
           </ul>
           <a className="button-blue" href="https://college.edu.kg/admissions">
-            Подать заявку
+            {text.home.applyOnline}
           </a>
         </div>
         <img src={program.image} alt="" width="900" height="600" />
       </section>
 
       <section className="section">
-        <h2>Чему вы научитесь</h2>
+        <h2>{programPage.features}</h2>
         <div className="cards">
           {program.features.map((feature) => (
             <article key={feature.title} className="card">
@@ -47,12 +53,12 @@ function ProgramPage() {
       </section>
 
       <section className="section" id="plan">
-        <h2>Учебный план</h2>
+        <h2>{text.plan.title}</h2>
         <div className="semesters program-semesters">
           {program.semesters.map((semester) => (
             <article key={semester.id}>
               <h3>{semester.title}</h3>
-              <p>{semester.id} семестр</p>
+              <p>{text.plan.semester(semester.id)}</p>
               <ul className="bars">
                 {semester.subjects.map((subject) => (
                   <li key={subject}>{subject}</li>
@@ -64,7 +70,7 @@ function ProgramPage() {
       </section>
 
       <section className="section">
-        <h2>Кем можно работать</h2>
+        <h2>{programPage.careers}</h2>
         <ul className="program-careers">
           {program.careers.map((career) => (
             <li key={career}>{career}</li>

@@ -1,14 +1,21 @@
 import TeacherCard from '../components/TeacherCard.jsx'
 import { teachers } from '../data/teachers.js'
+import { useLanguage } from '../i18n/language.js'
 
 function Teachers() {
+  const { text } = useLanguage()
+  const { teachersPage } = text
+
+  // Перевод заменяет только те поля, которые в нём есть
+  const translated = teachers.map((teacher) => ({ ...teacher, ...text.teachers[teacher.id] }))
+
   return (
     <>
-      <title>Преподаватели | Инженерный колледж E|C</title>
-      <h1>Преподаватели</h1>
-      <p className="lead">Кто ведёт занятия у первого курса программной инженерии.</p>
+      <title>{`${teachersPage.title} | ${text.college}`}</title>
+      <h1>{teachersPage.title}</h1>
+      <p className="lead">{teachersPage.lead}</p>
       <div className="cards">
-        {teachers.map((teacher) => (
+        {translated.map((teacher) => (
           <TeacherCard
             key={teacher.id}
             name={teacher.name}

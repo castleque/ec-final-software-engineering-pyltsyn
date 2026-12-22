@@ -1,10 +1,11 @@
+import { catalogEn } from './catalog.en.js'
 import { pagesEn } from './pages.en.js'
 
 export const en = {
   ...pagesEn,
+  ...catalogEn,
   college: 'Engineering College E|C',
   footer: 'Engineering College, Software Engineering program',
-  onlyRussian: 'This page is available only in Russian for now.',
   language: 'Site language',
   openMenu: 'Open menu',
   closeMenu: 'Close menu',

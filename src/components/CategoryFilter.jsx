@@ -1,4 +1,5 @@
-function CategoryFilter({ categories, active, onChange }) {
+// categories — категории из данных, labels — их названия на выбранном языке
+function CategoryFilter({ categories, labels, active, onChange }) {
   return (
     <div className="filter">
       {categories.map((category) => (
@@ -9,7 +10,7 @@ function CategoryFilter({ categories, active, onChange }) {
           aria-pressed={category === active}
           onClick={() => onChange(category)}
         >
-          {category}
+          {labels[category] ?? category}
         </button>
       ))}
     </div>
