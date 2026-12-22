@@ -432,9 +432,12 @@ main {
     min-width: 0;
   }
 
+  .roadmap-program p {
+    font-size: 13px;
+  }
+
   .roadmap-program h2 {
-    font-size: 17px;
-    hyphens: auto;
+    font-size: clamp(11px, calc(8vw - 14.5px), 22px);
     overflow-wrap: anywhere;
   }
 }
