@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
 import Card from '../components/Card.jsx'
 import ProgramRow from '../components/ProgramRow.jsx'
@@ -48,10 +49,14 @@ function About() {
           <StudyTopics topics={text.topics} />
           <img src="/students/coding.jpg" alt="" width="1500" height="1000" loading="lazy" />
         </div>
-        <p className="study-links">
-          <Link to="/plan">{about.studyPlan}</Link>
-          <Link to="/technologies">{about.studyTechnologies}</Link>
-        </p>
+        <div className="study-links">
+          <Link to="/plan" className="button-blue">
+            {about.studyPlan} <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+          <Link to="/technologies" className="button-blue">
+            {about.studyTechnologies} <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+        </div>
       </section>
 
       <section className="section">
