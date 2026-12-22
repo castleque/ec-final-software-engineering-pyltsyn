@@ -41,8 +41,8 @@ function About() {
         <BigFacts items={text.facts} />
       </section>
 
-      {/* Фото слева, справа заголовок, короткий текст и кнопки */}
-      <section className="section wide study">
+      {/* Фото справа, слева заголовок, короткий текст и кнопки */}
+      <section className="section wide study photo-right photo-square">
         <img src="/students/coding.jpg" alt="" width="1500" height="1000" loading="lazy" />
         <div className="study-text">
           <h2>{about.studyTitle}</h2>
@@ -58,18 +58,23 @@ function About() {
         </div>
       </section>
 
-      {/* Фото справа остаётся на месте, слева при прокрутке появляются блоки */}
+      {/* Фото слева стоит на месте, справа при прокрутке цифры по очереди заполняются цветом */}
       <section className="section wide skills">
         <img src="/students/practice.jpg" alt="" width="800" height="1000" loading="lazy" />
         <div className="skills-list">
           <h2>{about.skillsTitle}</h2>
           <p className="skills-lead">{about.skillsLead}</p>
-          {text.skills.map((skill) => (
-            <article key={skill.id} className="skill">
-              <h3>{skill.title}</h3>
-              <p>{skill.text}</p>
-            </article>
-          ))}
+          <ol className="skills-card">
+            {text.skills.map((skill) => (
+              <li key={skill.id} className="skill">
+                <span className="skill-number">{skill.id}</span>
+                <div className="skill-text">
+                  <h3>{skill.title}</h3>
+                  <p>{skill.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

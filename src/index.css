@@ -514,7 +514,7 @@ main {
 /* Мягкая тень у всех белых блоков, как в приложении колледжа */
 .card,
 .big-facts,
-.skill,
+.skills-card,
 .examples li,
 .roadmap,
 .techs,
@@ -895,7 +895,7 @@ a {
   margin-top: 40px;
 }
 
-/* Навыки: слева короткие блоки, справа фото */
+/* Навыки: слева фото, справа белый блок с цифрами */
 .skills {
   display: grid;
   gap: 28px;
@@ -926,15 +926,61 @@ a {
   font-size: clamp(18px, 1.4vw, 22px);
 }
 
-.skill {
-  padding: clamp(24px, 2.2vw, 36px) clamp(24px, 2.4vw, 40px);
+.skills-card {
+  margin: 0;
+  padding: clamp(24px, 2.6vw, 44px);
   border-radius: var(--radius);
   background: var(--surface);
+  list-style: none;
+}
+
+.skill {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(16px, 1.6vw, 28px);
+  padding-bottom: clamp(36px, 3.4vw, 60px);
+  --number: clamp(48px, 3.6vw, 60px);
+}
+
+.skill:last-child {
+  padding-bottom: 0;
+}
+
+.skill-number {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--number);
+  height: var(--number);
+  border-radius: 50%;
+  background: var(--blue);
+  color: #ffffff;
+  font-size: clamp(20px, 1.6vw, 26px);
+  font-weight: 700;
+}
+
+/* Полоска между цифрами: ::before — бледная, ::after — синяя, она заполняется */
+.skill:not(:last-child)::before,
+.skill:not(:last-child)::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--number) / 2 - 2px);
+  width: 4px;
+  background: var(--blue-soft);
+  content: '';
+}
+
+.skill:not(:last-child)::after {
+  background: var(--blue);
+  transform-origin: top;
 }
 
 .skill h3 {
-  margin: 0 0 8px;
-  font-size: clamp(25px, 2.3vw, 36px);
+  margin: 0 0 6px;
+  font-size: clamp(23px, 2vw, 32px);
 }
 
 .skill p {
@@ -944,13 +990,12 @@ a {
 
 @media (min-width: 900px) {
   .skills {
-    grid-template-columns: 6fr 5fr;
+    grid-template-columns: 5fr 6fr;
     gap: clamp(32px, 4vw, 72px);
   }
 
   /* Фото высотой почти во весь экран стоит на месте, пока листают блоки */
   .skills > img {
-    order: 1;
     position: sticky;
     top: 88px;
     align-self: start;
@@ -960,21 +1005,53 @@ a {
   }
 }
 
-/* Блок появляется, когда до него долистали. Где браузер так не умеет, блоки видны сразу */
+/* Цвет заполняет полоску и цифры, пока листают: граница проходит чуть ниже середины экрана.
+   Где браузер так не умеет, всё сразу закрашено */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .skill {
-      animation: skill-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
+      view-timeline: --skill block;
+      view-timeline-inset: 0% 38%;
+    }
+
+    .skill::after {
+      animation: skill-line linear both;
+      animation-timeline: --skill;
+      animation-range: entry 0% entry 100%;
+    }
+
+    .skill-number {
+      animation: skill-number linear both;
+      animation-timeline: --skill;
+      animation-range: entry 0% entry 35%;
+    }
+
+    .skill-text {
+      animation: skill-text linear both;
+      animation-timeline: --skill;
+      animation-range: entry 0% entry 45%;
     }
   }
 }
 
-@keyframes skill-in {
+@keyframes skill-line {
   from {
-    opacity: 0;
-    transform: translateY(70px) scale(0.96);
+    transform: scaleY(0);
+  }
+}
+
+@keyframes skill-number {
+  from {
+    background: var(--blue-soft);
+    color: var(--blue);
+    transform: scale(0.86);
+  }
+}
+
+@keyframes skill-text {
+  from {
+    opacity: 0.3;
+    transform: translateX(24px);
   }
 }
 
@@ -1370,6 +1447,11 @@ a {
     order: 1;
     aspect-ratio: 6 / 5;
     object-position: 65% 50%;
+  }
+
+  .photo-square > img {
+    aspect-ratio: 1;
+    object-position: 62% 50%;
   }
 }
 
