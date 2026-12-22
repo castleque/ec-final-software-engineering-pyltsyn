@@ -6,7 +6,7 @@ import ProgramCard from '../components/ProgramCard.jsx'
 import QuizCard from '../components/QuizCard.jsx'
 import AdmissionSteps from '../components/AdmissionSteps.jsx'
 import { programs } from '../data/programs.js'
-import { reasonLinks } from '../data/direction.js'
+import { reasonImages } from '../data/direction.js'
 import { useLanguage } from '../i18n/language.js'
 
 function Home() {
@@ -42,8 +42,7 @@ function Home() {
               key={reason.id}
               title={reason.title}
               subtitle={reason.text}
-              image={reasonLinks[reason.id].image}
-              to={reasonLinks[reason.id].to}
+              image={reasonImages[reason.id]}
             />
           ))}
         </div>

@@ -61,12 +61,12 @@ export const mission = [
   },
 ]
 
-// Номер причины → фото с сайта колледжа (3 — Нурлан Шайдуллаев) и страница, где об этом подробнее
-export const reasonLinks = {
-  1: { image: '/students/practice.jpg', to: '/plan' },
-  2: { image: '/students/team.jpg', to: '/projects' },
-  3: { image: '/students/teacher.jpg', to: '/teachers' },
-  4: { image: '/students/diploma.jpg', to: '/career' },
+// Номер причины → фото с сайта колледжа (3 — Нурлан Шайдуллаев)
+export const reasonImages = {
+  1: '/students/practice.jpg',
+  2: '/students/team.jpg',
+  3: '/students/teacher.jpg',
+  4: '/students/diploma.jpg',
 }
 
 // Почему стоит учиться здесь (блок на главной). Источник: college.edu.kg
