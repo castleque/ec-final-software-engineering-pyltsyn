@@ -11,6 +11,18 @@ export const facts = [
   { id: 3, title: 'Диплом', text: 'государственного образца' },
 ]
 
+// Что изучают (страница «О направлении»). Иконка выбирается по id
+export const topics = [
+  { id: 'python', title: 'Python и алгоритмы', text: 'первые программы и решение задач по шагам' },
+  { id: 'java', title: 'Java', text: 'объекты, классы и большие программы' },
+  { id: 'web', title: 'Веб-разработка', text: 'сайты на HTML, CSS, JavaScript и React' },
+  { id: 'databases', title: 'Базы данных', text: 'хранение данных и запросы на SQL' },
+  { id: 'networks', title: 'Компьютерные сети', text: 'как компьютеры обмениваются данными' },
+  { id: 'systems', title: 'Операционные системы', text: 'как устроены Windows и Linux' },
+  { id: 'testing', title: 'Тестирование', text: 'поиск ошибок до выхода программы' },
+  { id: 'devops', title: 'DevOps', text: 'запуск программ с Docker и CI/CD' },
+]
+
 // Навыки выпускника. Составлены по учебному плану: src/data/semesters.js
 export const skills = [
   {

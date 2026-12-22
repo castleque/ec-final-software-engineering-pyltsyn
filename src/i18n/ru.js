@@ -1,4 +1,4 @@
-import { stats, reasons, admissionSteps, facts, skills, mission, history } from '../data/direction.js'
+import { stats, reasons, admissionSteps, facts, topics, skills, mission, history } from '../data/direction.js'
 import { professions, benefits, internshipSteps } from '../data/careers.js'
 import { semesters } from '../data/semesters.js'
 import { faq } from '../data/faq.js'
@@ -61,7 +61,7 @@ export const ru = {
     plan: 'Учебный план',
     factsTitle: 'Срок и формат',
     studyTitle: 'Что изучают',
-    studyText: 'Java, веб-разработку, компьютерные сети, операционные системы, базы данных, тестирование и DevOps.',
+    studyText: 'За два года вы пройдёте путь от первого кода до запуска готового приложения.',
     studyPlan: 'Все предметы по семестрам',
     studyTechnologies: 'Языки и инструменты',
     skillsTitle: 'Что умеет выпускник',
@@ -71,6 +71,7 @@ export const ru = {
     missionTitle: 'Миссия и видение',
   },
   facts,
+  topics,
   skills,
   history,
   mission,

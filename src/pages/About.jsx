@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import Card from '../components/Card.jsx'
 import ProgramRow from '../components/ProgramRow.jsx'
+import StudyTopics from '../components/StudyTopics.jsx'
 import { programs } from '../data/programs.js'
 import { useLanguage } from '../i18n/language.js'
 
@@ -43,6 +44,10 @@ function About() {
       <section className="section">
         <h2>{about.studyTitle}</h2>
         <p>{about.studyText}</p>
+        <div className="study">
+          <StudyTopics topics={text.topics} />
+          <img src="/students/coding.jpg" alt="" width="900" height="600" loading="lazy" />
+        </div>
         <p className="study-links">
           <Link to="/plan">{about.studyPlan}</Link>
           <Link to="/technologies">{about.studyTechnologies}</Link>
