@@ -980,9 +980,66 @@ a {
   }
 }
 
+/* Кнопки-блоки: стрелка выезжает в левом отступе, ширина кнопки не меняется */
+:is(.button, .button-blue, .button-light) .slide-arrow {
+  top: calc((1lh - 20px) / 2);
+  left: -14px;
+  width: 20px;
+  height: 20px;
+}
+
+:is(.button, .button-blue, .button-light):is(:hover, :focus-visible) .slide-text {
+  transform: translateX(12px);
+}
+
+:is(.button, .button-blue, .button-light):is(:hover, :focus-visible) .slide-arrow {
+  opacity: 1;
+  transform: none;
+}
+
+/* Плавная смена цвета и лёгкое нажатие у всех кнопок и ссылок */
+a,
+button {
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+button:active,
+.button:active,
+.button-blue:active {
+  transform: scale(0.97);
+}
+
+/* Ссылки «назад» сдвигаются влево, ответы теста — вправо */
+@media (hover: hover) {
+  .back-link:hover,
+  .article .more:hover {
+    transform: translateX(-6px);
+  }
+
+  .quiz-answers button:hover {
+    transform: translateX(8px);
+  }
+
+  .roadmap-program button:hover svg {
+    transform: scale(1.2);
+  }
+}
+
+.roadmap-program button svg {
+  transition: transform 0.25s ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  a,
+  button,
   .slide-text,
-  .slide-arrow {
+  .slide-arrow,
+  .program-plan-link svg,
+  .roadmap-program button svg {
     transition: none;
   }
 }
@@ -1366,12 +1423,22 @@ a.button-blue {
   object-position: center top;
 }
 
-.story {
-  margin-top: 20px;
+/* История студента: расположение как у «Что изучают», фото квадратное */
+.story > img {
+  aspect-ratio: 1;
+  object-position: 50% 48%;
 }
 
-.story img {
-  object-position: center 30%;
+.story .study-text p {
+  color: var(--ink);
+  font-size: clamp(19px, 1.6vw, 26px);
+  line-height: 1.5;
+}
+
+.story .study-text .quote-author {
+  margin-top: 20px;
+  color: var(--text);
+  font-size: 17px;
 }
 
 .quote-text {
@@ -1479,10 +1546,6 @@ a.button-blue {
   gap: 16px 28px;
   align-items: center;
   margin-top: 24px;
-}
-
-.admission-link {
-  font-weight: 700;
 }
 
 @media (max-width: 1000px) {
@@ -1786,8 +1849,12 @@ html {
   text-decoration: none;
 }
 
-.program-plan-link:hover {
-  text-decoration: underline;
+.program-plan-link svg {
+  transition: transform 0.3s ease;
+}
+
+.program-plan-link:hover svg {
+  transform: translateY(5px);
 }
 
 @media (max-width: 800px) {

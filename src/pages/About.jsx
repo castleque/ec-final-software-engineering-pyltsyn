@@ -1,5 +1,7 @@
+import { Link } from 'react-router'
 import Card from '../components/Card.jsx'
 import ProgramRow from '../components/ProgramRow.jsx'
+import SlideTitle from '../components/SlideTitle.jsx'
 import TextLink from '../components/TextLink.jsx'
 import { programs } from '../data/programs.js'
 import { useLanguage } from '../i18n/language.js'
@@ -48,7 +50,9 @@ function About() {
           <p>{about.studyText}</p>
           <p>{about.studySubjects}</p>
           <div className="study-links">
-            <TextLink to="/plan">{about.studyPlan}</TextLink>
+            <Link to="/plan" className="button-blue">
+              <SlideTitle>{about.studyPlan}</SlideTitle>
+            </Link>
             <TextLink to="/technologies">{about.studyTechnologies}</TextLink>
           </div>
         </div>

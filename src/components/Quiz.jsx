@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { useLanguage } from '../i18n/language.js'
+import SlideTitle from './SlideTitle.jsx'
 
 function Quiz() {
   const { text } = useLanguage()
@@ -34,10 +35,10 @@ function Quiz() {
         <p>{result.text}</p>
         <div className="quiz-next">
           <Link to="/#admission" className="button-blue">
-            {quiz.apply}
+            <SlideTitle>{quiz.apply}</SlideTitle>
           </Link>
           <button type="button" className="button-light" onClick={restart}>
-            {quiz.again}
+            <SlideTitle>{quiz.again}</SlideTitle>
           </button>
         </div>
       </section>

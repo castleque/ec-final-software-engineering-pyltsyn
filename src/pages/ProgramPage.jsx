@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router'
 import { programs } from '../data/programs.js'
 import { useLanguage } from '../i18n/language.js'
 import NotFound from './NotFound.jsx'
+import SlideTitle from '../components/SlideTitle.jsx'
 
 function ProgramPage() {
   const { text } = useLanguage()
@@ -34,7 +35,7 @@ function ProgramPage() {
             ))}
           </ul>
           <a className="button-blue" href="https://college.edu.kg/admissions">
-            {text.home.applyOnline}
+            <SlideTitle>{text.home.applyOnline}</SlideTitle>
           </a>
         </div>
         <img src={program.image} alt="" width="900" height="600" />

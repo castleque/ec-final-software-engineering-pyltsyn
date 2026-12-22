@@ -43,20 +43,18 @@ function Career() {
       </section>
 
       {/* Источник: college.edu.kg/student-life */}
-      <section className="section">
-        <h2>{career.storiesTitle}</h2>
-        <div className="quote story">
-          <img
-            src="/student-aizhan.jpg"
-            alt={career.storyName}
-            width="600"
-            height="900"
-            loading="lazy"
-          />
-          <div className="quote-text">
-            <p>{career.story}</p>
-            <p className="quote-author">{career.storyAuthor}</p>
-          </div>
+      <section className="section study photo-right story">
+        <img
+          src="/student-aizhan.jpg"
+          alt={career.storyName}
+          width="1000"
+          height="1500"
+          loading="lazy"
+        />
+        <div className="study-text">
+          <h2>{career.storiesTitle}</h2>
+          <p>{career.story}</p>
+          <p className="quote-author">{career.storyAuthor}</p>
         </div>
       </section>
 

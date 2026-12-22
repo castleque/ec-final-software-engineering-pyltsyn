@@ -1,13 +1,13 @@
 import { Link } from 'react-router'
 import {
   ArrowDown,
-  ArrowRight,
   Code,
   Megaphone,
   PenTool,
   ShieldCheck,
   Users,
 } from 'lucide-react'
+import SlideTitle from './SlideTitle.jsx'
 
 // Значок для каждого направления
 const icons = {
@@ -41,7 +41,7 @@ function ProgramRow({ id, number, en, title, image, summary, tags, moreText, pla
         </ul>
         <div className="program-actions">
           <Link to={`/programs/${id}`} className="button-blue">
-            {moreText} <ArrowRight size={18} aria-hidden="true" />
+            <SlideTitle>{moreText}</SlideTitle>
           </Link>
           <Link to={`/programs/${id}#plan`} className="program-plan-link">
             {planText} <ArrowDown size={16} aria-hidden="true" />

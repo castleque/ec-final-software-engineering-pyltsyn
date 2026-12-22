@@ -6,6 +6,7 @@ import TextLink from '../components/TextLink.jsx'
 import ProgramCard from '../components/ProgramCard.jsx'
 import QuizCard from '../components/QuizCard.jsx'
 import AdmissionSteps from '../components/AdmissionSteps.jsx'
+import SlideTitle from '../components/SlideTitle.jsx'
 import { programs } from '../data/programs.js'
 import { reasonLinks } from '../data/direction.js'
 import { useLanguage } from '../i18n/language.js'
@@ -24,7 +25,7 @@ function Home() {
           <h1>{home.title}</h1>
           <p>{home.lead}</p>
           <Link className="button" to="/contacts">
-            {home.apply}
+            <SlideTitle>{home.apply}</SlideTitle>
           </Link>
         </div>
       </section>
