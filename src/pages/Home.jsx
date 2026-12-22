@@ -77,7 +77,7 @@ function Home() {
         />
       </section>
 
-      <section className="section study photo-right story director">
+      <section className="section study story director">
         <img
           src="/director.jpg"
           alt={home.directorName}
