@@ -35,7 +35,7 @@ function ProgramPage() {
       </section>
 
       <section className="section">
-        <h2>Чему научишься</h2>
+        <h2>Чему вы научитесь</h2>
         <div className="cards">
           {program.features.map((feature) => (
             <article key={feature.title} className="card">
