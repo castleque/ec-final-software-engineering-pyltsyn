@@ -2,7 +2,6 @@ import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
 import Card from '../components/Card.jsx'
 import ProgramRow from '../components/ProgramRow.jsx'
-import StudyTopics from '../components/StudyTopics.jsx'
 import { programs } from '../data/programs.js'
 import { useLanguage } from '../i18n/language.js'
 
@@ -42,20 +41,21 @@ function About() {
         </div>
       </section>
 
-      <section className="section">
-        <h2>{about.studyTitle}</h2>
-        <p>{about.studyText}</p>
-        <div className="study">
-          <StudyTopics topics={text.topics} />
-          <img src="/students/coding.jpg" alt="" width="1500" height="1000" loading="lazy" />
-        </div>
-        <div className="study-links">
-          <Link to="/plan" className="button-blue">
-            {about.studyPlan} <ArrowRight size={18} aria-hidden="true" />
-          </Link>
-          <Link to="/technologies" className="button-blue">
-            {about.studyTechnologies} <ArrowRight size={18} aria-hidden="true" />
-          </Link>
+      {/* Фото слева, справа заголовок, короткий текст и кнопки */}
+      <section className="section study">
+        <img src="/students/coding.jpg" alt="" width="1500" height="1000" loading="lazy" />
+        <div className="study-text">
+          <h2>{about.studyTitle}</h2>
+          <p>{about.studyText}</p>
+          <p>{about.studySubjects}</p>
+          <div className="study-links">
+            <Link to="/plan" className="button-blue">
+              {about.studyPlan} <ArrowRight size={20} aria-hidden="true" />
+            </Link>
+            <Link to="/technologies" className="button-blue">
+              {about.studyTechnologies} <ArrowRight size={20} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -69,8 +69,14 @@ function About() {
       </section>
 
       <section className="section">
-        <h2>{about.collegeTitle}</h2>
-        <p>{about.collegeText}</p>
+        {/* То же расположение, но фото справа */}
+        <div className="study photo-right">
+          <img src="/students/college.jpg" alt="" width="1500" height="1000" loading="lazy" />
+          <div className="study-text">
+            <h2>{about.collegeTitle}</h2>
+            <p>{about.collegeText}</p>
+          </div>
+        </div>
         <div className="cards">
           {text.history.map((item) => (
             <Card key={item.id} title={item.title} subtitle={item.text} />
