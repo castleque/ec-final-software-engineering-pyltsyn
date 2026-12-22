@@ -27,10 +27,11 @@ function Projects() {
         onChange={setCategory}
       />
 
-      <div className="cards">
+      <div className="cards two">
         {visibleProjects.map((project) => (
           <ProjectCard
             key={project.id}
+            image={project.image}
             title={text.projects[project.id]?.title ?? project.title}
             category={text.projectCategories[project.category] ?? project.category}
             author={text.projects[project.id]?.author ?? project.author}

@@ -12,7 +12,7 @@ function News() {
       <title>{`${newsPage.menuTitle} | ${text.college}`}</title>
       <h1>{newsPage.title}</h1>
       <div className="cards">
-        {translated.map((item) => (
+        {translated.map((item, index) => (
           <NewsCard
             key={item.id}
             id={item.id}
@@ -20,6 +20,8 @@ function News() {
             category={item.category}
             title={item.title}
             short={item.short}
+            image={item.image}
+            featured={index === 0}
           />
         ))}
       </div>

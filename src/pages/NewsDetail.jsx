@@ -25,9 +25,13 @@ function NewsDetail() {
         <span className="tag">{item.category}</span> {item.date}
       </p>
       <h1>{item.title}</h1>
+      <img className="article-image" src={item.image} alt="" width="1100" />
       {item.text.map((paragraph) => (
         <p key={paragraph}>{paragraph}</p>
       ))}
+      {item.secondImage && (
+        <img className="article-image" src={item.secondImage} alt="" width="1100" />
+      )}
       {item.link && <a href={item.link}>{text.newsPage.source}</a>}
     </article>
   )

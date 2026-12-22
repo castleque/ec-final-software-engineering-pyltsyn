@@ -73,11 +73,11 @@ export const mission = [
   },
 ]
 
-// Номер причины → фото студентов с сайта колледжа и страница, где об этом подробнее
+// Номер причины → фото с сайта колледжа (3 — Нурлан Шайдуллаев) и страница, где об этом подробнее
 export const reasonLinks = {
   1: { image: '/students/practice.jpg', to: '/plan' },
   2: { image: '/students/team.jpg', to: '/projects' },
-  3: { image: '/students/mentor.jpg', to: '/teachers' },
+  3: { image: '/students/teacher.jpg', to: '/teachers' },
   4: { image: '/students/diploma.jpg', to: '/career' },
 }
 

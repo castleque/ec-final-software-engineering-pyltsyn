@@ -1,7 +1,10 @@
-// Источник: college.edu.kg (новости и страницы студенческой жизни)
+// Источник: college.edu.kg (новости и страницы студенческой жизни), фото оттуда же
 export const news = [
   {
     id: 1,
+    image: '/news/icpc-team.jpg',
+    // Второе фото видно на странице новости
+    secondImage: '/news/icpc-awards.jpg',
     date: '4 ноября 2026',
     category: 'Достижения',
     title: 'Студенты колледжа вышли в финал ICPC NERC',
@@ -15,6 +18,7 @@ export const news = [
   },
   {
     id: 2,
+    image: '/news/olympiad.jpg',
     date: '30 ноября',
     category: 'Конкурсы',
     title: 'Республиканский математический конкурс для 8–9 классов',
@@ -27,6 +31,7 @@ export const news = [
   },
   {
     id: 3,
+    image: '/news/hackathon.jpg',
     date: '18 октября',
     category: 'События',
     title: 'Хакатон Hack E|C: EdTech',
@@ -39,6 +44,7 @@ export const news = [
   },
   {
     id: 4,
+    image: '/news/devclub.jpg',
     date: '8 октября',
     category: 'События',
     title: 'DevClub: митап «Git для командной работы»',
