@@ -41,7 +41,7 @@ function ContactForm() {
   const formRef = useRef(null)
   const successRef = useRef(null)
 
-  // После отправки переводим фокус на сообщение «Спасибо»
+  // Когда форма заполнена верно, переводим фокус на сообщение
   useEffect(() => {
     if (sent) successRef.current.focus()
   }, [sent])
@@ -60,7 +60,7 @@ function ContactForm() {
       // Фокус на первое поле с ошибкой, чтобы сразу его исправить
       formRef.current.elements[firstError].focus()
     } else {
-      // TODO: заменить на реальные данные — отправка вопроса на сервер колледжа
+      // Сайт учебный: вопрос никуда не отправляется, и сообщение говорит об этом
       setSent(true)
       setForm(emptyForm)
     }

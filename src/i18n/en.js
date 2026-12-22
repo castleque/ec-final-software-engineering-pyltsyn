@@ -156,8 +156,8 @@ export const en = {
     phone: 'Phone',
     message: 'Question',
     submit: 'Send question',
-    sentTitle: 'Thank you, your question has been sent!',
-    sentText: 'We will reply to your email.',
+    sentTitle: 'The form is filled in correctly',
+    sentText: 'This is a student project, so the question is not sent anywhere. Please write to the college: info@college.edu.kg.',
     again: 'Ask another question',
     errors: {
       nameEmpty: 'Enter your name',

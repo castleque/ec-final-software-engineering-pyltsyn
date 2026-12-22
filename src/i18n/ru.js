@@ -131,8 +131,8 @@ export const ru = {
     phone: 'Телефон',
     message: 'Вопрос',
     submit: 'Отправить вопрос',
-    sentTitle: 'Спасибо, вопрос отправлен!',
-    sentText: 'Мы ответим на указанный email.',
+    sentTitle: 'Форма заполнена верно',
+    sentText: 'Это учебный сайт, вопрос никуда не отправляется. Напишите колледжу: info@college.edu.kg.',
     again: 'Задать ещё вопрос',
     errors: {
       nameEmpty: 'Введите имя',

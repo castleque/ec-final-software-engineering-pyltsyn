@@ -679,8 +679,9 @@ button:focus-visible {
   margin-top: 56px;
 }
 
+/* Заголовки разделов одного размера на всех страницах */
 .section h2 {
-  font-size: clamp(24px, 3vw, 32px);
+  font-size: clamp(28px, 3vw, 44px);
 }
 
 .section > p,
@@ -696,14 +697,9 @@ a {
   color: var(--blue);
 }
 
-/* «О направлении»: у всех разделов один размер заголовка и один вид пунктов */
+/* «О направлении»: между разделами больше воздуха */
 .section.wide {
   margin-top: clamp(64px, 7vw, 104px);
-}
-
-.section.wide > h2,
-.study-text h2 {
-  font-size: clamp(28px, 3vw, 44px);
 }
 
 .points {
@@ -1718,6 +1714,8 @@ html {
   list-style: none;
 }
 
+/* Плашки одного вида: на «О направлении» и на страницах направлений */
+.program-tags li,
 .program-facts li,
 .program-careers li {
   padding: 6px 14px;
@@ -1808,12 +1806,7 @@ html {
 }
 
 .program-tags li {
-  padding: 6px 14px;
-  border-radius: 8px;
-  background: var(--blue-soft);
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 15px;
 }
 
 .program-actions {
