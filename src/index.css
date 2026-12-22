@@ -1313,6 +1313,17 @@ html {
   margin-top: 24px;
 }
 
+.plan-facts .card :is(h2, h3) {
+  font-size: 34px;
+  line-height: 1.2;
+}
+
+.plan-facts .card p {
+  margin-top: 8px;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
 .semester {
   display: flex;
   flex-direction: column;
