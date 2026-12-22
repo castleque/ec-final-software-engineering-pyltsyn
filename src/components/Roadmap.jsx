@@ -55,7 +55,6 @@ function Roadmap() {
             <p className="semester-result">
               <strong>Итог семестра:</strong> {semester.result}
             </p>
-            {semester.note && <p className="semester-note">{semester.note}</p>}
           </article>
         ))}
       </div>
