@@ -1140,28 +1140,6 @@ a {
   outline-offset: 3px;
 }
 
-/* При наведении слева выезжает стрелка, а заголовок сдвигается вправо */
-.slide-title {
-  position: relative;
-  display: block;
-}
-
-.slide-text {
-  display: block;
-  transition: transform 0.3s ease;
-}
-
-.slide-arrow {
-  position: absolute;
-  top: 0.1em;
-  left: 0;
-  opacity: 0;
-  transform: translateX(-16px);
-  transition:
-    opacity 0.3s ease,
-    transform 0.3s ease;
-}
-
 /* Ссылка без блока: чёрный жирный текст */
 .text-link {
   display: inline-block;
@@ -1171,56 +1149,7 @@ a {
   text-decoration: none;
 }
 
-/* Стрелка по середине строки */
-.text-link .slide-arrow {
-  top: calc((1lh - 22px) / 2);
-}
-
-.text-link:hover .slide-text,
-.text-link:focus-visible .slide-text,
-.link-card:hover .slide-text,
-.link-card:focus-within .slide-text {
-  transform: translateX(30px);
-}
-
-.text-link:hover .slide-arrow,
-.text-link:focus-visible .slide-arrow,
-.link-card:hover .slide-arrow,
-.link-card:focus-within .slide-arrow {
-  opacity: 1;
-  transform: none;
-}
-
-/* На телефоне навести нельзя: у ссылок без блока стрелка видна всегда */
-@media (hover: none) {
-  .text-link .slide-text {
-    transform: translateX(30px);
-  }
-
-  .text-link .slide-arrow {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Кнопки-блоки: стрелка выезжает в левом отступе, ширина кнопки не меняется */
-:is(.button, .button-blue, .button-light) .slide-arrow {
-  top: calc((1lh - 20px) / 2);
-  left: -14px;
-  width: 20px;
-  height: 20px;
-}
-
-:is(.button, .button-blue, .button-light):is(:hover, :focus-visible) .slide-text {
-  transform: translateX(12px);
-}
-
-:is(.button, .button-blue, .button-light):is(:hover, :focus-visible) .slide-arrow {
-  opacity: 1;
-  transform: none;
-}
-
-/* Плавная смена цвета и лёгкое нажатие у всех кнопок и ссылок */
+/* Плавная смена цвета и размера у всех кнопок и ссылок */
 a,
 button {
   transition:
@@ -1230,26 +1159,43 @@ button {
     transform 0.25s ease;
 }
 
-button:active,
-.button:active,
-.button-blue:active {
-  transform: scale(0.97);
+.link-card,
+.program-row,
+.faq-item {
+  transition: transform 0.3s ease;
 }
 
-/* Ссылки «назад» сдвигаются влево, ответы теста — вправо */
-@media (hover: hover) {
-  .back-link:hover,
-  .article .more:hover {
-    transform: translateX(-6px);
+/* Всё, на что можно нажать, при наведении немного приближается.
+   Ссылку внутри .link-card не трогаем: она растянута на всю карточку */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .link-card:hover {
+    transform: scale(1.025);
   }
 
+  /* Широкие блоки увеличиваем меньше, чтобы они не выходили за экран */
+  .program-row:hover,
+  .faq-item:hover,
   .quiz-answers button:hover {
-    transform: translateX(8px);
+    transform: scale(1.012);
+  }
+
+  :is(.button, .button-blue, .button-light, .program-plan-link, .back-link):hover,
+  .filter button:hover,
+  .article .more:hover,
+  :not(.link-card, .program-card-body) > .text-link:hover {
+    transform: scale(1.05);
   }
 
   .roadmap-program button:hover svg {
     transform: scale(1.2);
   }
+}
+
+/* Лёгкое нажатие */
+button:active,
+.button:active,
+.button-blue:active {
+  transform: scale(0.97);
 }
 
 .roadmap-program button svg {
@@ -1259,9 +1205,9 @@ button:active,
 @media (prefers-reduced-motion: reduce) {
   a,
   button,
-  .slide-text,
-  .slide-arrow,
-  .program-plan-link svg,
+  .link-card,
+  .program-row,
+  .faq-item,
   .roadmap-program button svg {
     transition: none;
   }
@@ -2022,14 +1968,6 @@ html {
   color: var(--ink);
   font-weight: 700;
   text-decoration: none;
-}
-
-.program-plan-link svg {
-  transition: transform 0.3s ease;
-}
-
-.program-plan-link:hover svg {
-  transform: translateY(5px);
 }
 
 @media (min-width: 800px) {

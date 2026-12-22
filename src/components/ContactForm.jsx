@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AtSign, MessageCircle, Phone, User } from 'lucide-react'
 import { useLanguage } from '../i18n/language.js'
-import SlideTitle from './SlideTitle.jsx'
 
 const emptyForm = { name: '', email: '', phone: '', message: '' }
 
@@ -73,7 +72,7 @@ function ContactForm() {
         <h3 tabIndex="-1" ref={successRef}>{labels.sentTitle}</h3>
         <p>{labels.sentText}</p>
         <button type="button" className="button-blue" onClick={() => setSent(false)}>
-          <SlideTitle>{labels.again}</SlideTitle>
+          {labels.again}
         </button>
       </div>
     )
@@ -118,7 +117,7 @@ function ContactForm() {
       </label>
 
       <button type="submit" className="button-blue">
-        <SlideTitle>{labels.submit}</SlideTitle>
+        {labels.submit}
       </button>
     </form>
   )

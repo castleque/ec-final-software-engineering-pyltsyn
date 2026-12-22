@@ -1,5 +1,4 @@
 import { Link } from 'react-router'
-import SlideTitle from './SlideTitle.jsx'
 
 // Фото есть только у новостей, где оно сделано на самом событии
 // featured — самая свежая новость: крупная карточка, фото слева, текст справа
@@ -13,7 +12,7 @@ function NewsCard({ id, date, category, title, short, image, featured }) {
         </p>
         <h2>
           <Link to={`/news/${id}`}>
-            <SlideTitle>{title}</SlideTitle>
+            {title}
           </Link>
         </h2>
         <p>{short}</p>

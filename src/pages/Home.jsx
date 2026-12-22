@@ -5,7 +5,6 @@ import Terminal from '../components/Terminal.jsx'
 import ProgramCard from '../components/ProgramCard.jsx'
 import QuizCard from '../components/QuizCard.jsx'
 import AdmissionSteps from '../components/AdmissionSteps.jsx'
-import SlideTitle from '../components/SlideTitle.jsx'
 import { programs } from '../data/programs.js'
 import { reasonLinks } from '../data/direction.js'
 import { useLanguage } from '../i18n/language.js'
@@ -24,7 +23,7 @@ function Home() {
           <h1>{home.title}</h1>
           <p>{home.lead}</p>
           <Link className="button" to="/contacts">
-            <SlideTitle>{home.apply}</SlideTitle>
+            {home.apply}
           </Link>
         </div>
       </section>
@@ -97,7 +96,7 @@ function Home() {
           <h2>{home.codeTitle}</h2>
           <p>{home.codeText}</p>
           <Link to="/quiz" className="button-blue">
-            <SlideTitle>{home.takeQuiz}</SlideTitle>
+            {home.takeQuiz}
           </Link>
         </div>
         <Terminal label={home.codeLabel} />

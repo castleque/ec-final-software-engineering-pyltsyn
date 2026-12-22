@@ -1,6 +1,5 @@
 import { Link } from 'react-router'
 import { ArrowDown } from 'lucide-react'
-import SlideTitle from './SlideTitle.jsx'
 
 // Большой блок направления: картинка с одной стороны, текст с другой
 function ProgramRow({ id, en, title, image, summary, tags, moreText, planText }) {
@@ -18,7 +17,7 @@ function ProgramRow({ id, en, title, image, summary, tags, moreText, planText })
         </ul>
         <div className="program-actions">
           <Link to={`/programs/${id}`} className="button-blue">
-            <SlideTitle>{moreText}</SlideTitle>
+            {moreText}
           </Link>
           <Link to={`/programs/${id}#plan`} className="program-plan-link">
             {planText} <ArrowDown size={16} aria-hidden="true" />

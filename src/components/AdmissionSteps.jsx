@@ -1,4 +1,3 @@
-import SlideTitle from './SlideTitle.jsx'
 import TextLink from './TextLink.jsx'
 
 // Четыре шага поступления: что сделать и что для этого нужно
@@ -22,7 +21,7 @@ function AdmissionSteps({ steps, applyText, askText }) {
 
       <div className="admission-actions">
         <a className="button-blue" href="https://college.edu.kg/admissions">
-          <SlideTitle>{applyText}</SlideTitle>
+          {applyText}
         </a>
         <TextLink to="/contacts">{askText}</TextLink>
       </div>

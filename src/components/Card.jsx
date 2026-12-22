@@ -1,5 +1,4 @@
 import { Link } from 'react-router'
-import SlideTitle from './SlideTitle.jsx'
 
 // image — необязательная картинка сверху, to — ссылка: тогда нажимается вся карточка
 function Card({ title, subtitle, image, to }) {
@@ -11,7 +10,7 @@ function Card({ title, subtitle, image, to }) {
       <h2>
         {to ? (
           <Link to={to}>
-            <SlideTitle>{title}</SlideTitle>
+            {title}
           </Link>
         ) : (
           title
