@@ -4,7 +4,6 @@ export const pagesEn = {
     title: 'About the program',
     lead: 'Software Engineering teaches you to build websites, apps and services: from algorithms and your first code to teamwork on a real product.',
     programsTitle: 'College programs',
-    more: 'About the program',
     plan: 'Curriculum',
     factsTitle: 'Length and format',
     studyTitle: 'What you study',

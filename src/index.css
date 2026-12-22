@@ -350,8 +350,7 @@ main {
 .quiz,
 .admission-step,
 .program-card,
-.program-semesters article,
-.program-row:nth-child(even) {
+.program-semesters article {
   box-shadow: var(--shadow);
 }
 
@@ -697,21 +696,16 @@ a {
   color: var(--blue);
 }
 
-/* «О направлении»: у всех разделов один размер заголовка и один вид пунктов */
-.section.wide {
-  margin-top: clamp(64px, 7vw, 104px);
-}
-
-.section.wide > h2,
 .study-text h2 {
   font-size: clamp(28px, 3vw, 44px);
 }
 
+/* Короткие пункты в белых блоках на «О направлении» */
 .points {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(max(240px, 28%), 1fr));
   gap: var(--gap);
-  margin-top: 28px;
+  margin-top: 20px;
 }
 
 .points.two {
@@ -1607,6 +1601,23 @@ html {
     font-size: 13px;
     line-height: 1.4;
   }
+
+  /* Здесь слова длиннее, в три узкие колонки они не помещаются */
+  .stats.facts {
+    grid-template-columns: 1fr;
+  }
+
+  .stats.facts .card {
+    padding: 20px var(--pad);
+  }
+
+  .stats.facts .card h2 {
+    font-size: 28px;
+  }
+
+  .stats.facts .card p {
+    font-size: 17px;
+  }
 }
 
 /* Направления колледжа: карточки на главной */
@@ -1757,121 +1768,6 @@ html {
 
   .program-hero img {
     grid-row: 1;
-  }
-}
-
-/* Направления на странице «О направлении»: большие блоки друг под другом,
-   картинка по очереди слева и справа, как на college.edu.kg/academics */
-.program-rows {
-  display: grid;
-  gap: 24px;
-  margin-top: 28px;
-}
-
-.program-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(24px, 5vw, 64px);
-  align-items: center;
-  padding: clamp(20px, 3vw, 32px);
-  border-radius: var(--radius);
-}
-
-.program-row:nth-child(even) {
-  background: var(--surface);
-}
-
-.program-row:nth-child(even) img {
-  order: 2;
-}
-
-.program-row img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-  border-radius: var(--radius);
-}
-
-.program-label {
-  margin: 0 0 8px;
-  color: var(--text);
-  font-weight: 500;
-}
-
-.program-row h3 {
-  margin: 0 0 16px;
-  font-size: clamp(24px, 2.4vw, 34px);
-}
-
-.program-summary {
-  margin: 0 0 20px;
-  font-size: 17px;
-}
-
-.program-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 24px;
-  padding: 0;
-  list-style: none;
-}
-
-.program-tags li {
-  padding: 6px 14px;
-  border-radius: 8px;
-  background: var(--blue-soft);
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.program-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  align-items: center;
-}
-
-.program-actions .button-blue,
-.program-plan-link {
-  display: inline-flex;
-  gap: 8px;
-  align-items: center;
-}
-
-.program-plan-link {
-  color: var(--ink);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.program-plan-link svg {
-  transition: transform 0.3s ease;
-}
-
-.program-plan-link:hover svg {
-  transform: translateY(5px);
-}
-
-@media (max-width: 800px) {
-  /* На телефоне без белой подложки у чётных блоков: все направления одинаковые */
-  .program-row,
-  .program-row:nth-child(even) {
-    grid-template-columns: 1fr;
-    padding: 0;
-    background: none;
-    box-shadow: none;
-  }
-
-  .program-rows {
-    gap: 48px;
-  }
-
-  .program-row:nth-child(even) img {
-    order: 0;
   }
 }
 
