@@ -3,6 +3,7 @@ import Logo from '../components/Logo.jsx'
 import Card from '../components/Card.jsx'
 import Terminal from '../components/Terminal.jsx'
 import ProgramCard from '../components/ProgramCard.jsx'
+import QuizCard from '../components/QuizCard.jsx'
 import AdmissionSteps from '../components/AdmissionSteps.jsx'
 import { programs } from '../data/programs.js'
 import { useLanguage } from '../i18n/language.js'
@@ -54,6 +55,7 @@ function Home() {
               more={home.more}
             />
           ))}
+          <QuizCard title={home.chooseTitle} text={home.chooseText} buttonText={home.takeQuiz} />
         </div>
       </section>
 
