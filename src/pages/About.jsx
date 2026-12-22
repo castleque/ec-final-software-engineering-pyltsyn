@@ -46,7 +46,7 @@ function About() {
         <p>{about.studyText}</p>
         <div className="study">
           <StudyTopics topics={text.topics} />
-          <img src="/students/coding.jpg" alt="" width="900" height="600" loading="lazy" />
+          <img src="/students/coding.jpg" alt="" width="1500" height="1000" loading="lazy" />
         </div>
         <p className="study-links">
           <Link to="/plan">{about.studyPlan}</Link>

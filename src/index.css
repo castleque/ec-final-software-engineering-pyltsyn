@@ -720,7 +720,7 @@ a {
 .topics {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(max(240px, 40%), 1fr));
-  gap: 24px;
+  gap: 20px;
   margin: 0;
   padding: var(--pad);
   border-radius: var(--radius);
@@ -730,6 +730,7 @@ a {
 
 .topics li {
   display: flex;
+  align-items: center;
   gap: 14px;
 }
 
@@ -758,7 +759,13 @@ a {
 
 @media (min-width: 1000px) {
   .study {
-    grid-template-columns: 1.7fr 1fr;
+    grid-template-columns: minmax(320px, 1fr) 2.2fr;
+    gap: var(--gap);
+  }
+
+  /* Предметы в один столбец, чтобы фото было большим */
+  .topics {
+    grid-template-columns: 1fr;
   }
 
   /* Высоту задаёт список, фото подстраивается под неё */
