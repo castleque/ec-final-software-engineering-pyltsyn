@@ -28,7 +28,8 @@ function Projects() {
         onChange={setCategory}
       />
 
-      <div className="cards two">
+      {/* key: после смены фильтра ряд снова начинается с первой карточки */}
+      <div className="cards two swipe" key={category}>
         {visibleProjects.map((project) => (
           <ProjectCard
             key={project.id}

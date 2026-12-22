@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { programs } from '../data/programs.js'
 import { useLanguage } from '../i18n/language.js'
@@ -44,13 +44,47 @@ function Roadmap() {
 
   const program = programs[index]
   const title = text.programs[program.id]?.title ?? program.title
-  const visibleSemesters = getSemesters(program, text, language).filter(
-    (semester) => semester.course === course,
-  )
+  const semesters = getSemesters(program, text, language)
+
+  // На телефоне семестры стоят в ряд, и их листают пальцем
+  const track = useRef(null)
+  // Семестр, к которому лента едет после нажатия кнопки курса
+  const target = useRef(null)
+  const [current, setCurrent] = useState((course - 1) * 2)
+
+  // Новое направление открывается на том курсе, который выбран
+  useEffect(() => {
+    const saved = Number(localStorage.getItem('course')) || 1
+    track.current.scrollLeft = (saved - 1) * 2 * track.current.clientWidth
+  }, [index])
+
+  // Пролистали до семестра — кнопка курса переключается сама
+  function handleScroll() {
+    const { scrollLeft, clientWidth, scrollWidth } = track.current
+    if (scrollWidth <= clientWidth) return
+    const position = Math.round(scrollLeft / clientWidth)
+    // Пока лента едет к выбранному курсу, семестры по пути не считаем
+    if (target.current !== null && target.current !== position) return
+    target.current = null
+    setCurrent(position)
+    setCourse(semesters[position].course)
+  }
+
+  function chooseCourse(number) {
+    setCourse(number)
+    const first = semesters.findIndex((semester) => semester.course === number)
+    setCurrent(first)
+    const { clientWidth, scrollWidth, scrollLeft } = track.current
+    if (scrollWidth > clientWidth && Math.round(scrollLeft / clientWidth) !== first) {
+      target.current = first
+      track.current.scrollTo({ left: first * clientWidth, behavior: 'smooth' })
+    }
+  }
 
   // step: 1 — вперёд, -1 — назад. После последнего снова идёт первое
   function changeProgram(step) {
     setIndex((index + step + programs.length) % programs.length)
+    setCurrent((course - 1) * 2)
   }
 
   return (
@@ -83,7 +117,7 @@ function Roadmap() {
                 className={number === course ? 'active' : ''}
                 aria-pressed={number === course}
                 aria-label={plan.course(number)}
-                onClick={() => setCourse(number)}
+                onClick={() => chooseCourse(number)}
               >
                 {number}
               </button>
@@ -91,10 +125,27 @@ function Roadmap() {
           </div>
         </div>
 
-        {/* Новый key запускает плавную смену при переключении курса и направления */}
-        <div className="semesters fade" key={`${program.id}-${course}`}>
-          {visibleSemesters.map((semester) => (
-            <article key={semester.id} className="semester">
+        {/* Точки видны только на телефоне: какой семестр открыт из четырёх */}
+        <div className="semester-dots" aria-hidden="true">
+          {semesters.map((semester, position) => (
+            <span key={semester.id} className={position === current ? 'active' : ''} />
+          ))}
+        </div>
+
+        {/* На компьютере видны два семестра выбранного курса, на телефоне — лента */}
+        <div
+          className="semesters"
+          ref={track}
+          onScroll={handleScroll}
+          onTouchStart={() => {
+            target.current = null
+          }}
+        >
+          {semesters.map((semester) => (
+            <article
+              key={`${program.id}-${semester.id}`}
+              className={`semester fade ${semester.course === course ? '' : 'other-course'}`}
+            >
               <p className="semester-number">{plan.semester(semester.id)}</p>
               <h3>{semester.title}</h3>
               {semester.goal && <p className="semester-goal">{semester.goal}</p>}

@@ -2721,6 +2721,72 @@ html {
   font-size: 17px;
 }
 
+.semester-dots {
+  display: none;
+}
+
+@media (min-width: 701px) {
+  .semester.other-course {
+    display: none;
+  }
+}
+
+/* На телефоне семестры листаются пальцем, по одному за взмах */
+@media (max-width: 700px) {
+  .roadmap {
+    --edge: clamp(20px, 4vw, 40px);
+  }
+
+  .roadmap-top {
+    margin-bottom: 16px;
+  }
+
+  .semester-dots {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .semester-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #c6d5e6;
+    transition:
+      width 0.25s ease,
+      background 0.25s ease;
+  }
+
+  .semester-dots .active {
+    width: 28px;
+    background: var(--blue);
+  }
+
+  .semesters {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    /* Соседний семестр начинается ровно за краем карточки */
+    gap: calc(2 * var(--edge));
+    margin-inline: calc(-1 * var(--edge));
+    padding-inline: var(--edge);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--edge);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .semesters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .semester {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+}
+
 .subjects {
   display: grid;
   gap: 10px;
@@ -2761,7 +2827,8 @@ html {
 
 /* На телефоне карточки стоят в ряд, их листают пальцем вправо */
 @media (max-width: 700px) {
-  .section .swipe {
+  .section .swipe,
+  .cards.swipe {
     grid-template-columns: none;
     grid-auto-flow: column;
     /* Видно край следующей карточки: понятно, что ряд листается */
@@ -2778,8 +2845,12 @@ html {
     scrollbar-width: none;
   }
 
-  .section .swipe::-webkit-scrollbar {
+  .swipe::-webkit-scrollbar {
     display: none;
+  }
+
+  .section .swipe > .profession {
+    grid-column: auto;
   }
 
   .swipe > * {

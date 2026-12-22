@@ -19,7 +19,7 @@ function Career() {
       <section className="section">
         <h2>{career.professionsTitle}</h2>
         <p className="lead">{career.professionsLead}</p>
-        <div className="professions">
+        <div className="professions swipe">
           {text.professions.map((profession) => (
             <article key={profession.id} className="card profession">
               <Scene name={professionScenes[profession.id]} />
