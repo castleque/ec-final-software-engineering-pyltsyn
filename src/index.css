@@ -856,7 +856,7 @@ a {
 }
 
 .media-card-body {
-  padding: 24px var(--pad) var(--pad);
+  padding: var(--pad);
 }
 
 .media-card h2 {
@@ -1009,6 +1009,7 @@ a {
 }
 
 .article-text {
+  max-width: 760px;
   color: var(--ink);
   font-size: clamp(18px, 1.3vw, 22px);
   line-height: 1.7;
@@ -1019,7 +1020,7 @@ a {
 }
 
 @media (min-width: 900px) {
-  .article-columns {
+  .article-columns.with-photos {
     grid-template-columns: 1.1fr 1fr;
     gap: 48px;
   }

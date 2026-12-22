@@ -26,12 +26,14 @@ function NewsDetail() {
       </p>
       <h1>{item.title}</h1>
 
-      {/* На компьютере фото слева, текст справа; на телефоне друг под другом */}
-      <div className="article-columns">
-        <div className="article-photos">
-          <img src={item.image} alt="" />
-          {item.secondImage && <img src={item.secondImage} alt="" />}
-        </div>
+      {/* С фото: на компьютере оно слева, текст справа. Без фото — просто текст */}
+      <div className={item.image ? 'article-columns with-photos' : 'article-columns'}>
+        {item.image && (
+          <div className="article-photos">
+            <img src={item.image} alt="" />
+            {item.secondImage && <img src={item.secondImage} alt="" />}
+          </div>
+        )}
         <div className="article-text">
           {item.text.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>

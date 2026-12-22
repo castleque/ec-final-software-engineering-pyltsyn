@@ -66,7 +66,7 @@ export const catalogEn = {
     2: {
       date: 'November 30',
       category: 'Contests',
-      title: 'National mathematics contest for grades 8–9',
+      title: 'National mathematics contest for grades 8–\u20609',
       short: 'The first round is online. Winners receive a laptop, a smartphone and headphones.',
       text: [
         'The college is holding a national mathematics contest for students in grades 8–9. The first round is online, on November 30.',
