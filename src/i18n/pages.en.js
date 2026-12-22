@@ -14,7 +14,7 @@ export const pagesEn = {
     studyPlan: 'All subjects by semester',
     studyTechnologies: 'Languages and tools',
     skillsTitle: 'What graduates can do',
-    skillsLead: 'Six situations that happen in any job, and what our graduate does in each.',
+    skillsLead: 'In two years a student learns six things a programmer needs at work. Each one has a simple example.',
     collegeTitle: 'About the college',
     collegeText:
       'E|C is an engineering college in Bishkek and part of the Light Academy educational network. Students learn on real tasks: every semester there is a team project for a partner company, and every student has a tutor and an industry mentor.',
@@ -26,12 +26,42 @@ export const pagesEn = {
     { id: 3, title: 'Diploma', text: 'State-recognized. You receive it after an internship and the defense of your own project.' },
   ],
   skills: [
-    { id: 1, need: 'The task looks too big', title: 'Will split it into parts and solve it', text: 'Finds where to start and goes step by step: from a sketch on paper to a working algorithm in Java.' },
-    { id: 2, need: 'A company needs a website or a service', title: 'Will build all of it', text: 'Pages, server and database: from the first button to the place where data is stored.' },
-    { id: 3, need: 'Five people work on one project', title: 'Will fit into the team', text: 'Uses Git, reviews other people’s code and calmly accepts comments on their own.' },
-    { id: 4, need: 'Something is broken', title: 'Will find the bug before users do', text: 'Writes tests that check the program after every change.' },
-    { id: 5, need: 'The program is ready but works only on a laptop', title: 'Will launch it for everyone', text: 'Puts the project on a server with Docker and CI/CD.' },
-    { id: 6, need: 'The first job interview is ahead', title: 'Will show what they can do', text: 'Comes with a portfolio of four projects and experience of presenting at Demo Day.' },
+    {
+      id: 1,
+      title: 'Solve hard problems',
+      text: 'A graduate splits a big task into small parts and solves them one by one.',
+      example: 'For example, an online shop is a catalog, a cart and payment. Each part is built separately and then joined together.',
+    },
+    {
+      id: 2,
+      title: 'Build whole websites',
+      text: 'They can make both what a visitor sees and what works inside.',
+      example: 'For example, a website for booking a doctor: a page with the schedule, a server that takes the booking and a database that stores it.',
+    },
+    {
+      id: 3,
+      title: 'Work in a team',
+      text: 'Several people work on one program, and it is important not to get in each other’s way.',
+      example: 'For example, Git shows who changed what. Teammates read the code and suggest what to fix.',
+    },
+    {
+      id: 4,
+      title: 'Find bugs',
+      text: 'A graduate writes tests: small programs that check the main one.',
+      example: 'For example, a test clicks “Buy” and checks that the price is right before a customer sees it.',
+    },
+    {
+      id: 5,
+      title: 'Launch programs online',
+      text: 'A finished program should open for everyone, not only on your own laptop.',
+      example: 'For example, a project is put on a server with Docker, and anyone can open it by a link.',
+    },
+    {
+      id: 6,
+      title: 'Present their work',
+      text: 'By graduation a student has four projects and knows how to show them.',
+      example: 'For example, at Demo Day the team presents its project to companies. Later this helps in job interviews.',
+    },
   ],
   history: [
     { id: 1, title: '2018', text: 'Light Academy, the first international school of the network, was founded.' },

@@ -57,19 +57,17 @@ function About() {
         </div>
       </section>
 
-      {/* Слева заголовок и фото остаются на виду, справа листаются навыки */}
+      {/* Фото слева остаётся на месте, справа при прокрутке появляются блоки */}
       <section className="section wide skills">
-        <div className="skills-side">
-          <h2>{about.skillsTitle}</h2>
-          <p>{about.skillsLead}</p>
-          <img src="/students/practice.jpg" alt="" width="800" height="1000" loading="lazy" />
-        </div>
+        <img src="/students/practice.jpg" alt="" width="800" height="1000" loading="lazy" />
         <div className="skills-list">
+          <h2>{about.skillsTitle}</h2>
+          <p className="skills-lead">{about.skillsLead}</p>
           {text.skills.map((skill) => (
             <article key={skill.id} className="skill">
-              <p className="skill-need">{skill.need}</p>
               <h3>{skill.title}</h3>
               <p>{skill.text}</p>
+              <p className="skill-example">{skill.example}</p>
             </article>
           ))}
         </div>

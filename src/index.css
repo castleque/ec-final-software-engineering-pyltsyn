@@ -895,27 +895,20 @@ a {
   margin-top: 40px;
 }
 
-/* Навыки: ситуация из работы и что сделает выпускник */
+/* Навыки: фото слева, справа блоки с примерами */
 .skills {
   display: grid;
   gap: 28px;
 }
 
-.skills-side p {
-  max-width: 46ch;
-  margin: 0;
-  font-size: clamp(17px, 1.3vw, 21px);
-}
-
-.skills-side img {
+.skills > img {
   display: block;
   width: 100%;
   height: auto;
-  margin-top: 28px;
   border-radius: var(--radius);
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  object-position: 50% 45%;
+  object-position: 42% 45%;
 }
 
 .skills-list {
@@ -923,26 +916,39 @@ a {
   gap: var(--gap);
 }
 
+.skills-list h2 {
+  margin: 0;
+}
+
+.skills-lead {
+  max-width: 46ch;
+  margin: 0 0 12px;
+  font-size: clamp(18px, 1.4vw, 22px);
+}
+
 .skill {
-  padding: clamp(24px, 2.4vw, 36px);
+  padding: clamp(24px, 2.8vw, 44px);
   border-radius: var(--radius);
   background: var(--surface);
 }
 
 .skill h3 {
-  margin: 0 0 10px;
-  font-size: clamp(24px, 2vw, 32px);
+  margin: 0 0 12px;
+  font-size: clamp(25px, 2.3vw, 36px);
 }
 
 .skill p {
   margin: 0;
-  font-size: clamp(17px, 1.2vw, 19px);
+  font-size: clamp(18px, 1.3vw, 21px);
 }
 
-.skill .skill-need {
-  margin-bottom: 6px;
-  color: var(--blue);
-  font-weight: 500;
+.skill .skill-example {
+  margin-top: 16px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: clamp(17px, 1.2vw, 19px);
 }
 
 @media (min-width: 900px) {
@@ -951,17 +957,32 @@ a {
     gap: clamp(32px, 4vw, 72px);
   }
 
-  /* Фото вытянуто вниз до конца списка */
-  .skills-side {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .skills-side img {
-    flex: 1;
-    min-height: 0;
+  /* Фото высотой почти во весь экран стоит на месте, пока листают блоки */
+  .skills > img {
+    position: sticky;
+    top: 88px;
+    align-self: start;
+    height: calc(100vh - 112px);
+    max-height: 900px;
     aspect-ratio: auto;
-    object-position: 42% 50%;
+  }
+}
+
+/* Блок появляется, когда до него долистали. Где браузер так не умеет, блоки видны сразу */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .skill {
+      animation: skill-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes skill-in {
+  from {
+    opacity: 0;
+    transform: translateY(70px) scale(0.96);
   }
 }
 
@@ -1107,6 +1128,8 @@ a {
 }
 
 .side {
+  position: relative;
+  overflow: hidden;
   padding: clamp(28px, 3.4vw, 52px);
   border-radius: var(--radius);
   background: var(--blue);
@@ -1116,6 +1139,24 @@ a {
 .side.companies {
   background: var(--dark);
   color: var(--on-dark);
+}
+
+/* Логотип EC сзади, как на главном экране */
+.side-logo {
+  position: absolute;
+  right: -8%;
+  bottom: -12%;
+  width: 62%;
+  color: #22659f;
+}
+
+.side.companies .side-logo {
+  color: var(--dark-soft);
+}
+
+.side h3,
+.side ul {
+  position: relative;
 }
 
 .side h3 {
@@ -1137,7 +1178,7 @@ a {
   gap: 14px;
 }
 
-.side svg {
+.side li svg {
   flex: none;
   margin-top: 4px;
   color: #ffffff;
@@ -1163,14 +1204,11 @@ a {
   font-size: clamp(22px, 1.9vw, 30px);
 }
 
-/* Шаги: белый блок, линия идёт через номера до правого края */
+/* Шаги: линия идёт через номера на всю ширину страницы */
 .steps {
   display: grid;
   margin: 28px 0 0;
-  padding: clamp(28px, 3.6vw, 52px);
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: var(--shadow);
+  padding: 0;
   list-style: none;
 }
 
@@ -1193,7 +1231,8 @@ a {
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: var(--blue-soft);
+  background: var(--surface);
+  box-shadow: var(--shadow);
   color: var(--blue);
   font-size: 24px;
   font-weight: 700;
@@ -1210,7 +1249,7 @@ a {
   bottom: -30px;
   left: 28px;
   width: 4px;
-  background: var(--blue-soft);
+  background: #bcd0e5;
   content: '';
 }
 
@@ -1246,7 +1285,7 @@ a {
     left: 0;
     width: auto;
     height: 4px;
-    background: var(--blue-soft);
+    background: #bcd0e5;
     content: '';
   }
 
@@ -1340,14 +1379,28 @@ a {
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-  margin-top: 16px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+  margin-top: var(--gap);
+}
+
+.stats .card {
+  padding: clamp(24px, 2.8vw, 44px);
 }
 
 .stats .card h2 {
-  font-size: 44px;
+  margin-bottom: 14px;
   color: var(--blue);
+  font-size: clamp(44px, 5vw, 80px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.stats .card p {
+  max-width: 30ch;
+  color: var(--ink);
+  font-size: clamp(18px, 1.45vw, 23px);
+  line-height: 1.45;
 }
 
 .partners {
@@ -2187,29 +2240,14 @@ html {
   scroll-margin-top: 24px;
 }
 
-/* На телефоне три цифры главной стоят в один ряд, а не занимают целый экран */
 @media (max-width: 600px) {
   .partners {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  /* На телефоне цифры идут друг под другом: крупному тексту нужна ширина */
   .stats {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-  }
-
-  .stats .card {
-    padding: 14px;
-  }
-
-  .stats .card h2 {
-    margin-bottom: 4px;
-    font-size: 24px;
-  }
-
-  .stats .card p {
-    font-size: 13px;
-    line-height: 1.4;
+    grid-template-columns: 1fr;
   }
 }
 

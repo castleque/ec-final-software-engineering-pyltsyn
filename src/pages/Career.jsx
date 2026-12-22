@@ -1,5 +1,6 @@
 import { Check } from 'lucide-react'
 import BigFacts from '../components/BigFacts.jsx'
+import Logo from '../components/Logo.jsx'
 import Scene from '../components/Scene.jsx'
 import Steps from '../components/Steps.jsx'
 import { partners, professionScenes } from '../data/careers.js'
@@ -38,6 +39,7 @@ function Career() {
         <div className="sides">
           {text.benefits.map((side) => (
             <article key={side.id} className={`side ${side.id}`}>
+              <Logo className="side-logo" />
               <h3>{side.title}</h3>
               <ul>
                 {side.items.map((item) => (

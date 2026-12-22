@@ -48,9 +48,9 @@ export const en = {
     takeQuiz: 'Take the quiz',
   },
   stats: [
-    { id: 1, value: '2 years', text: 'length of the program' },
-    { id: 2, value: '62', text: 'partner companies' },
-    { id: 3, value: '120', text: 'places in the 2026 intake' },
+    { id: 1, value: '2 years', text: 'length of the program: four semesters, each with its own project' },
+    { id: 2, value: '62', text: 'partner companies give students tasks, mentors and internships' },
+    { id: 3, value: '120', text: 'places in the 2026 intake, apply by July 15' },
   ],
   reasons: [
     {
