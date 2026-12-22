@@ -8,7 +8,7 @@ import { links } from '../data/links.js'
 
 function Header({ title }) {
   const { text } = useLanguage()
-  // На телефоне меню открывается кнопкой-бургером
+  // На телефоне меню выезжает снизу, как панель в приложении EC
   const [open, setOpen] = useState(false)
   // Шапка прячется при прокрутке вниз и появляется при прокрутке вверх
   const [hidden, setHidden] = useState(false)
@@ -33,7 +33,12 @@ function Header({ title }) {
       if (event.key === 'Escape') setOpen(false)
     }
     document.addEventListener('keydown', handleKey)
-    return () => document.removeEventListener('keydown', handleKey)
+    // Пока меню открыто, страница под ним не прокручивается
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', handleKey)
+      document.body.style.overflow = ''
+    }
   }, [open])
 
   return (
@@ -56,6 +61,9 @@ function Header({ title }) {
       >
         {open ? <X size={26} /> : <Menu size={26} />}
       </button>
+
+      {/* Затемнение под меню: нажатие мимо меню закрывает его */}
+      <div className={open ? 'menu-shade open' : 'menu-shade'} onClick={() => setOpen(false)} />
 
       <nav className={open ? 'menu open' : 'menu'}>
         {/* На телефоне в шапке нет места, поэтому переключатель внутри меню */}

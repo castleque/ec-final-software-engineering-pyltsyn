@@ -61,7 +61,9 @@ function Roadmap() {
             <ChevronLeft size={36} aria-hidden="true" />
           </button>
           <div aria-live="polite">
-            <h2>{title}</h2>
+            <h2 className="fade" key={program.id}>
+              {title}
+            </h2>
             <p>
               {index + 1} / {programs.length}
             </p>
@@ -89,7 +91,8 @@ function Roadmap() {
           </div>
         </div>
 
-        <div className="semesters">
+        {/* Новый key запускает плавную смену при переключении курса и направления */}
+        <div className="semesters fade" key={`${program.id}-${course}`}>
           {visibleSemesters.map((semester) => (
             <article key={semester.id} className="semester">
               <p className="semester-number">{plan.semester(semester.id)}</p>

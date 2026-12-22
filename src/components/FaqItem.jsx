@@ -10,7 +10,7 @@ function FaqItem({ question, answer }) {
         {question}
         <ChevronDown size={22} aria-hidden="true" />
       </button>
-      {open && <p>{answer}</p>}
+      {open && <p className="fade">{answer}</p>}
     </div>
   )
 }

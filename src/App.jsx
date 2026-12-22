@@ -1,7 +1,8 @@
-import { Routes, Route } from 'react-router'
+import { Routes, Route, useLocation } from 'react-router'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import ScrollToTop from './components/ScrollToTop.jsx'
+import Splash from './components/Splash.jsx'
 import Home from './pages/Home.jsx'
 import About from './pages/About.jsx'
 import Plan from './pages/Plan.jsx'
@@ -19,12 +20,15 @@ import { useLanguage } from './i18n/language.js'
 
 function App() {
   const { text } = useLanguage()
+  const { pathname } = useLocation()
 
   return (
     <>
+      <Splash title="Engineering College" />
       <ScrollToTop />
       <Header title="Engineering College" />
-      <main>
+      {/* Новый key на каждой странице заново запускает анимацию появления */}
+      <main key={pathname}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />

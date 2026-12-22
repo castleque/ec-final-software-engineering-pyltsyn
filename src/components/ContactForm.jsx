@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { AtSign, MessageCircle, Phone, User } from 'lucide-react'
 import { useLanguage } from '../i18n/language.js'
 import SlideTitle from './SlideTitle.jsx'
 
@@ -82,25 +83,37 @@ function ContactForm() {
     <form className="form" ref={formRef} onSubmit={handleSubmit} noValidate>
       <label>
         {labels.name}
-        <input name="name" value={form.name} onChange={handleChange} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'name-error' : undefined} />
+        <span className="field">
+          <User size={20} aria-hidden="true" />
+          <input name="name" value={form.name} onChange={handleChange} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'name-error' : undefined} />
+        </span>
         {errors.name && <span className="error" id="name-error">{labels.errors[errors.name]}</span>}
       </label>
 
       <label>
         {labels.email}
-        <input name="email" type="email" value={form.email} onChange={handleChange} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'email-error' : undefined} />
+        <span className="field">
+          <AtSign size={20} aria-hidden="true" />
+          <input name="email" type="email" value={form.email} onChange={handleChange} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'email-error' : undefined} />
+        </span>
         {errors.email && <span className="error" id="email-error">{labels.errors[errors.email]}</span>}
       </label>
 
       <label>
         {labels.phone}
-        <input name="phone" type="tel" value={form.phone} onChange={handleChange} placeholder="+996 555 12 34 56" aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? 'phone-error' : undefined} />
+        <span className="field">
+          <Phone size={20} aria-hidden="true" />
+          <input name="phone" type="tel" value={form.phone} onChange={handleChange} placeholder="+996 555 12 34 56" aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? 'phone-error' : undefined} />
+        </span>
         {errors.phone && <span className="error" id="phone-error">{labels.errors[errors.phone]}</span>}
       </label>
 
       <label>
         {labels.message}
-        <textarea name="message" rows="5" value={form.message} onChange={handleChange} aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? 'message-error' : undefined} />
+        <span className="field">
+          <MessageCircle size={20} aria-hidden="true" />
+          <textarea name="message" rows="5" value={form.message} onChange={handleChange} aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? 'message-error' : undefined} />
+        </span>
         {errors.message && <span className="error" id="message-error">{labels.errors[errors.message]}</span>}
       </label>
 
