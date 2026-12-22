@@ -1384,23 +1384,17 @@ a {
   margin-top: var(--gap);
 }
 
-.stats .card {
-  padding: clamp(24px, 2.8vw, 44px);
-}
-
+/* Размеры как у блоков в «Учебном плане» (.plan-facts) */
 .stats .card h2 {
-  margin-bottom: 14px;
   color: var(--blue);
-  font-size: clamp(44px, 5vw, 80px);
-  line-height: 1;
-  letter-spacing: -0.04em;
+  font-size: 34px;
+  line-height: 1.2;
 }
 
 .stats .card p {
-  max-width: 30ch;
-  color: var(--ink);
-  font-size: clamp(18px, 1.45vw, 23px);
-  line-height: 1.45;
+  margin-top: 8px;
+  font-size: 20px;
+  line-height: 1.4;
 }
 
 .partners {
@@ -1644,7 +1638,7 @@ button {
     transform: scale(1.012);
   }
 
-  :is(.button, .button-blue, .button-light, .program-plan-link, .back-link):hover,
+  :is(.button, .button-blue, .button-light, .program-plan-link, .back-button):hover,
   .filter button:hover,
   .article .more:hover,
   :not(.link-card, .program-card-body) > .text-link:hover {
@@ -2331,11 +2325,25 @@ html {
 }
 
 /* Страница направления */
-.back-link {
-  display: inline-block;
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 24px;
+  padding: 12px 22px 12px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font: inherit;
   font-weight: 700;
-  text-decoration: none;
+  cursor: pointer;
+}
+
+.back-button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
 }
 
 .program-hero {

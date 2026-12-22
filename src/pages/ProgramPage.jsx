@@ -1,4 +1,5 @@
-import { Link, useParams } from 'react-router'
+import { useParams } from 'react-router'
+import BackButton from '../components/BackButton.jsx'
 import { programs } from '../data/programs.js'
 import { useLanguage } from '../i18n/language.js'
 import NotFound from './NotFound.jsx'
@@ -20,9 +21,7 @@ function ProgramPage() {
   return (
     <>
       <title>{`${program.title} | ${text.college}`}</title>
-      <Link to="/" className="back-link">
-        {programPage.back}
-      </Link>
+      <BackButton fallback="/about">{programPage.back}</BackButton>
 
       <section className="program-hero">
         <div>

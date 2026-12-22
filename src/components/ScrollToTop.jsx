@@ -1,18 +1,35 @@
-import { useEffect } from 'react'
-import { useLocation } from 'react-router'
+import { useEffect, useLayoutEffect } from 'react'
+import { useLocation, useNavigationType } from 'react-router'
 
-// При переходе на другую страницу показываем её с самого верха.
-// Если в адресе есть #якорь, браузер сам прокрутит к нужному блоку.
+// Новую страницу показываем с самого верха или с #якоря.
+// Когда возвращаются назад, открываем то место, где человек остановился
 function ScrollToTop() {
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, key } = useLocation()
+  const navigationType = useNavigationType()
 
+  // Место на странице запоминаем сами, браузеру это отключаем
   useEffect(() => {
-    if (hash) {
+    window.history.scrollRestoration = 'manual'
+  }, [])
+
+  useLayoutEffect(() => {
+    // POP — кнопка «Назад», «Вперёд» или обновление страницы
+    const saved = navigationType === 'POP' && sessionStorage.getItem(`scroll:${key}`)
+
+    if (saved) {
+      window.scrollTo({ top: Number(saved), behavior: 'instant' })
+    } else if (hash) {
       document.getElementById(hash.slice(1))?.scrollIntoView()
     } else {
       window.scrollTo({ top: 0, behavior: 'instant' })
     }
-  }, [pathname, hash])
+
+    function savePosition() {
+      sessionStorage.setItem(`scroll:${key}`, window.scrollY)
+    }
+    window.addEventListener('scroll', savePosition, { passive: true })
+    return () => window.removeEventListener('scroll', savePosition)
+  }, [pathname, hash, key, navigationType])
 
   return null
 }
