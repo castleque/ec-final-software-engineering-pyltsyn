@@ -27,7 +27,6 @@ function About() {
               image={program.image}
               title={text.programs[program.id]?.title ?? program.title}
               summary={text.programs[program.id]?.summary ?? program.summary}
-              tags={text.programs[program.id]?.tags ?? program.tags}
               moreText={about.more}
               planText={about.plan}
             />

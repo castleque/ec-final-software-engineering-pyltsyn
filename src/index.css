@@ -350,8 +350,7 @@ main {
 .quiz,
 .admission-step,
 .program-card,
-.program-semesters article,
-.program-row:nth-child(even) {
+.program-semesters article {
   box-shadow: var(--shadow);
 }
 
@@ -1093,7 +1092,7 @@ button:active,
   button,
   .slide-text,
   .slide-arrow,
-  .program-plan-link svg,
+  .program-links svg,
   .roadmap-program button svg {
     transition: none;
   }
@@ -1760,29 +1759,17 @@ html {
   }
 }
 
-/* Направления на странице «О направлении»: большие блоки друг под другом,
-   картинка по очереди слева и справа, как на college.edu.kg/academics */
+/* Направления на странице «О направлении»: большие ряды друг под другом,
+   фото по очереди слева и справа, текст без подложки */
 .program-rows {
   display: grid;
-  gap: 24px;
+  gap: 56px;
   margin-top: 28px;
 }
 
 .program-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(24px, 5vw, 64px);
-  align-items: center;
-  padding: clamp(20px, 3vw, 32px);
-  border-radius: var(--radius);
-}
-
-.program-row:nth-child(even) {
-  background: var(--surface);
-}
-
-.program-row:nth-child(even) img {
-  order: 2;
+  gap: 24px;
 }
 
 .program-row img {
@@ -1795,83 +1782,76 @@ html {
 }
 
 .program-label {
-  margin: 0 0 8px;
-  color: var(--text);
-  font-weight: 500;
+  margin: 0 0 4px;
+  color: var(--ink);
 }
 
 .program-row h3 {
-  margin: 0 0 16px;
-  font-size: clamp(24px, 2.4vw, 34px);
+  margin: 0 0 12px;
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 1.12;
 }
 
 .program-summary {
-  margin: 0 0 20px;
-  font-size: 17px;
-}
-
-.program-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 24px;
-  padding: 0;
-  list-style: none;
-}
-
-.program-tags li {
-  padding: 6px 14px;
-  border-radius: 8px;
-  background: var(--blue-soft);
+  margin: 0 0 28px;
   color: var(--ink);
-  font-size: 14px;
-  font-weight: 500;
+  font-size: clamp(17px, 1.3vw, 21px);
 }
 
-.program-actions {
+.program-links a {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px 24px;
+  gap: 16px;
   align-items: center;
-}
-
-.program-actions .button-blue,
-.program-plan-link {
-  display: inline-flex;
-  gap: 8px;
-  align-items: center;
-}
-
-.program-plan-link {
+  justify-content: space-between;
+  padding: 18px 8px 18px 0;
+  border-top: 1px solid #a9b6c6;
   color: var(--ink);
-  font-weight: 700;
+  font-size: clamp(17px, 1.2vw, 19px);
   text-decoration: none;
 }
 
-.program-plan-link svg {
-  transition: transform 0.3s ease;
+.program-links a:last-child {
+  border-bottom: 1px solid #a9b6c6;
 }
 
-.program-plan-link:hover svg {
-  transform: translateY(5px);
+.program-links svg {
+  flex: none;
+  transition: transform 0.25s ease;
 }
 
-@media (max-width: 800px) {
-  /* На телефоне без белой подложки у чётных блоков: все направления одинаковые */
-  .program-row,
-  .program-row:nth-child(even) {
-    grid-template-columns: 1fr;
-    padding: 0;
-    background: none;
-    box-shadow: none;
+.program-links a:is(:hover, :focus-visible) {
+  color: var(--blue);
+}
+
+.program-links a:is(:hover, :focus-visible) svg {
+  transform: translateX(8px);
+}
+
+@media (min-width: 800px) {
+  .program-rows {
+    gap: clamp(48px, 5vw, 80px);
   }
 
-  .program-rows {
-    gap: 48px;
+  .program-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    align-items: center;
+  }
+
+  .program-row img {
+    aspect-ratio: 1;
+  }
+
+  .program-row-text {
+    padding-inline: clamp(32px, 5.5vw, 88px) clamp(0px, 3vw, 48px);
   }
 
   .program-row:nth-child(even) img {
-    order: 0;
+    order: 1;
+  }
+
+  .program-row:nth-child(even) .program-row-text {
+    padding-inline: clamp(0px, 3vw, 48px) clamp(32px, 5.5vw, 88px);
   }
 }
 
