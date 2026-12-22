@@ -64,6 +64,11 @@ export const en = {
     },
     {
       id: 3,
+      title: 'A tutor and a mentor',
+      text: 'Every student has a tutor at the college and a mentor from the industry.',
+    },
+    {
+      id: 4,
       title: 'Internship and diploma',
       text: 'From the second year you do an internship at a partner company, and you graduate with a state-recognized diploma.',
     },

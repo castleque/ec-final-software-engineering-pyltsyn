@@ -10,6 +10,21 @@ function Header({ title }) {
   const { text } = useLanguage()
   // На телефоне меню открывается кнопкой-бургером
   const [open, setOpen] = useState(false)
+  // Шапка прячется при прокрутке вниз и появляется при прокрутке вверх
+  const [hidden, setHidden] = useState(false)
+
+  useEffect(() => {
+    let last = window.scrollY
+    function handleScroll() {
+      const current = window.scrollY
+      // Мелкие движения не считаем, чтобы шапка не дёргалась
+      if (Math.abs(current - last) < 8) return
+      setHidden(current > last && current > 120)
+      last = current
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   // Открытое меню закрывается клавишей Escape
   useEffect(() => {
@@ -22,7 +37,7 @@ function Header({ title }) {
   }, [open])
 
   return (
-    <header className="header">
+    <header className={hidden && !open ? 'header hidden' : 'header'}>
       <Link to="/" className="brand" onClick={() => setOpen(false)}>
         <span className="brand-icon">
           <Logo className="brand-logo" />

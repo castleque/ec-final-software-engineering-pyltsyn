@@ -10,8 +10,22 @@
   --dark-soft: #16263f;
   --on-dark: #c3cede;
   --radius: 24px;
-  --width: 1120px;
-  --side: max(20px, calc((100% - var(--width)) / 2 + 20px));
+  --pad: 24px;
+  --gap: 16px;
+  --width: 1440px;
+  --side: max(20px, 4vw, calc((100% - var(--width)) / 2 + 20px));
+}
+
+/* На большом экране всё немного крупнее */
+@media (min-width: 1200px) {
+  :root {
+    --pad: 30px;
+    --gap: 24px;
+  }
+
+  body {
+    font-size: 18px;
+  }
 }
 
 * {
@@ -54,6 +68,8 @@ a:focus-visible {
 main {
   flex: 1;
   padding: 24px var(--side) 64px;
+  /* Сдвинутый заголовок карточки не должен расширять страницу */
+  overflow-x: clip;
 }
 
 /* Шапка */
@@ -64,6 +80,27 @@ main {
   justify-content: space-between;
   gap: 12px 32px;
   padding: 16px var(--side);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  box-shadow: 0 1px 0 #dfe7f1;
+  transition: transform 0.3s ease;
+}
+
+.header.hidden {
+  transform: translateY(-100%);
+}
+
+/* Если дойти до меню клавишей Tab, шапка снова видна */
+.header.hidden:has(:focus-visible) {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header {
+    transition: none;
+  }
 }
 
 .brand {
@@ -202,6 +239,29 @@ main {
   }
 }
 
+/* На широком экране логотип, меню и языки стоят в одну строку */
+@media (min-width: 1500px) {
+  .header {
+    flex-wrap: nowrap;
+    gap: 16px;
+  }
+
+  .menu {
+    flex-wrap: nowrap;
+    margin: 0;
+  }
+
+  .menu a {
+    padding: 8px 10px;
+    white-space: nowrap;
+  }
+
+  .language-top {
+    order: 1;
+    margin-left: 0;
+  }
+}
+
 /* Бургер-меню на узких экранах */
 @media (max-width: 1100px) {
   .burger {
@@ -220,6 +280,10 @@ main {
 
   .menu.open {
     display: flex;
+    /* Длинное меню прокручивается само, если не помещается на экран */
+    max-height: calc(100dvh - 100px);
+    flex-wrap: nowrap;
+    overflow-y: auto;
   }
 
   .menu a {
@@ -289,14 +353,15 @@ main {
 /* Карточки */
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 16px;
+  /* Не больше трёх в ряд: 30% ширины не дают встать четвёртой */
+  grid-template-columns: repeat(auto-fill, minmax(max(260px, 30%), 1fr));
+  gap: var(--gap);
   margin-top: 32px;
 }
 
 /* Миссия и видение: две широкие карточки, на телефоне — одна под другой */
 .cards.mission {
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
 }
 
 .mission .tag {
@@ -306,7 +371,7 @@ main {
 
 /* Профессии: четыре в ряд на компьютере */
 .cards.professions {
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(max(230px, 22%), 1fr));
 }
 
 .cards.professions .card h2 {
@@ -315,7 +380,7 @@ main {
 }
 
 .card {
-  padding: 24px;
+  padding: var(--pad);
   border-radius: var(--radius);
   background: var(--surface);
 }
@@ -331,15 +396,41 @@ main {
   margin: 0;
 }
 
-/* Картинка занимает карточку до самых краёв */
+/* Высокие фото в ряд, подпись под ними без белой рамки */
+.cards.photo-cards {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.photo-cards .card {
+  padding: 0;
+  background: none;
+}
+
+.section .photo-cards .card h2 {
+  font-size: 26px;
+}
+
 .card-image {
   display: block;
-  width: calc(100% + 48px);
+  width: 100%;
   height: auto;
-  margin: -24px -24px 20px;
-  border-radius: var(--radius) var(--radius) 0 0;
-  aspect-ratio: 3 / 2;
+  margin-bottom: 16px;
+  border-radius: var(--radius);
+  aspect-ratio: 4 / 5;
   object-fit: cover;
+}
+
+@media (max-width: 1000px) {
+  .cards.photo-cards {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cards.photo-cards {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Подвал */
@@ -628,10 +719,10 @@ a {
 
 .topics {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(max(240px, 40%), 1fr));
   gap: 24px;
   margin: 0;
-  padding: 24px;
+  padding: var(--pad);
   border-radius: var(--radius);
   background: var(--surface);
   list-style: none;
@@ -756,7 +847,7 @@ a {
 
 
 .project-body {
-  padding: 20px 24px 24px;
+  padding: var(--pad);
 }
 
 .project h2 {
@@ -793,17 +884,74 @@ a {
   font-size: 15px;
 }
 
-.news-card h2 a {
+/* Карточка-ссылка: нажимается целиком, а не только заголовок или кнопка */
+.link-card {
+  position: relative;
+}
+
+.link-card h2 a {
   color: var(--ink);
   text-decoration: none;
 }
 
-.news-card h2 a:hover {
-  color: var(--blue);
+.link-card a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  content: '';
+}
+
+.link-card h2 a:focus-visible {
+  outline: 0;
+}
+
+.link-card h2 a:focus-visible::after {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* При наведении слева выезжает стрелка, а заголовок сдвигается вправо */
+.slide-title {
+  position: relative;
+  display: block;
+}
+
+.slide-text {
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.slide-arrow {
+  position: absolute;
+  top: 0.1em;
+  left: 0;
+  opacity: 0;
+  transform: translateX(-16px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.link-card:hover .slide-text,
+.link-card:focus-within .slide-text {
+  transform: translateX(30px);
+}
+
+.link-card:hover .slide-arrow,
+.link-card:focus-within .slide-arrow {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-text,
+  .slide-arrow {
+    transition: none;
+  }
 }
 
 .article {
-  max-width: 720px;
+  max-width: 860px;
 }
 
 .article .more {
@@ -813,7 +961,7 @@ a {
 /* Контакты */
 .contacts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 16px;
   margin-top: 32px;
 }
@@ -998,7 +1146,7 @@ a.button-blue {
 /* Мини-терминал на главной */
 .try {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   align-items: center;
   gap: 32px;
 }
@@ -1068,7 +1216,7 @@ a.button-blue {
 
 /* Тест */
 .quiz {
-  max-width: 720px;
+  max-width: 860px;
   margin-top: 32px;
   padding: clamp(24px, 4vw, 40px);
   border-radius: var(--radius);
@@ -1306,8 +1454,8 @@ html {
 /* Направления колледжа: карточки на главной */
 .programs {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(max(min(300px, 100%), 30%), 1fr));
+  gap: var(--gap);
   margin-top: 20px;
 }
 
@@ -1333,7 +1481,7 @@ html {
   flex-direction: column;
   align-items: flex-start;
   gap: 12px;
-  padding: 20px 24px 24px;
+  padding: 24px var(--pad) var(--pad);
 }
 
 .program-card h3 {

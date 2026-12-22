@@ -1,11 +1,22 @@
-// image — необязательная картинка сверху карточки
-function Card({ title, subtitle, image }) {
+import { Link } from 'react-router'
+import SlideTitle from './SlideTitle.jsx'
+
+// image — необязательная картинка сверху, to — ссылка: тогда нажимается вся карточка
+function Card({ title, subtitle, image, to }) {
   return (
-    <article className="card">
+    <article className={to ? 'card link-card' : 'card'}>
       {image && (
-        <img className="card-image" src={image} alt="" width="900" height="600" loading="lazy" />
+        <img className="card-image" src={image} alt="" width="800" height="1000" loading="lazy" />
       )}
-      <h2>{title}</h2>
+      <h2>
+        {to ? (
+          <Link to={to}>
+            <SlideTitle>{title}</SlideTitle>
+          </Link>
+        ) : (
+          title
+        )}
+      </h2>
       <p>{subtitle}</p>
     </article>
   )

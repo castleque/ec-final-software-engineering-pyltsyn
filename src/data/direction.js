@@ -73,11 +73,12 @@ export const mission = [
   },
 ]
 
-// Фото студентов с сайта колледжа: номер причины → картинка (одинаковы для всех языков)
-export const reasonImages = {
-  1: '/students/practice.jpg',
-  2: '/students/team.jpg',
-  3: '/students/students.jpg',
+// Номер причины → фото студентов с сайта колледжа и страница, где об этом подробнее
+export const reasonLinks = {
+  1: { image: '/students/practice.jpg', to: '/plan' },
+  2: { image: '/students/team.jpg', to: '/projects' },
+  3: { image: '/students/mentor.jpg', to: '/teachers' },
+  4: { image: '/students/diploma.jpg', to: '/career' },
 }
 
 // Почему стоит учиться здесь (блок на главной). Источник: college.edu.kg
@@ -94,6 +95,11 @@ export const reasons = [
   },
   {
     id: 3,
+    title: 'Тьютор и ментор',
+    text: 'У каждого студента есть тьютор в колледже и ментор из индустрии.',
+  },
+  {
+    id: 4,
     title: 'Стажировка и диплом',
     text: 'Со второго курса вы проходите стажировку у партнёра, а в конце получаете диплом государственного образца.',
   },
