@@ -1,3 +1,4 @@
+import { professions } from './careers.js'
 import { semesters as softwareSemesters } from './semesters.js'
 
 // Источник: college.edu.kg/academics и страницы каждого направления.
@@ -33,14 +34,7 @@ export const programs = [
       ...semester,
       subjects: semester.subjects.map((subject) => subject.name),
     })),
-    careers: [
-      'Front-end разработчик',
-      'Back-end разработчик',
-      'Full-stack разработчик',
-      'DevOps-инженер',
-      'QA-инженер',
-      'Mobile-разработчик',
-    ],
+    careers: professions.map((profession) => profession.title),
   },
   {
     id: 'cyber-security',

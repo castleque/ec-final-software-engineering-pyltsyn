@@ -1,5 +1,5 @@
 import Card from '../components/Card.jsx'
-import { benefits, partners, internshipSteps } from '../data/careers.js'
+import { professions, benefits, partners, internshipSteps } from '../data/careers.js'
 
 function Career() {
   return (
@@ -9,6 +9,15 @@ function Career() {
       <p className="lead">
         87% выпускников находят работу в течение шести месяцев после выпуска.
       </p>
+
+      <section className="section">
+        <h2>Кем работают выпускники</h2>
+        <div className="cards professions">
+          {professions.map((profession) => (
+            <Card key={profession.id} title={profession.title} subtitle={profession.text} />
+          ))}
+        </div>
+      </section>
 
       <section className="section">
         <h2>Польза для обеих сторон</h2>
