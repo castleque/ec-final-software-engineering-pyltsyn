@@ -1780,25 +1780,9 @@ html {
 }
 
 .program-label {
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  margin: 0 0 16px;
+  margin: 0 0 8px;
   color: var(--text);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.program-icon {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  background: var(--blue-soft);
-  color: var(--ink);
+  font-weight: 500;
 }
 
 .program-row h2 {
@@ -1868,10 +1852,6 @@ html {
 
   .program-rows {
     gap: 48px;
-  }
-
-  .program-label {
-    letter-spacing: 0.1em;
   }
 
   .program-row:nth-child(even) img {

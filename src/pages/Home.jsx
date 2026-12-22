@@ -2,7 +2,6 @@ import { Link } from 'react-router'
 import Logo from '../components/Logo.jsx'
 import Card from '../components/Card.jsx'
 import Terminal from '../components/Terminal.jsx'
-import TextLink from '../components/TextLink.jsx'
 import ProgramCard from '../components/ProgramCard.jsx'
 import QuizCard from '../components/QuizCard.jsx'
 import AdmissionSteps from '../components/AdmissionSteps.jsx'
@@ -96,7 +95,9 @@ function Home() {
         <div>
           <h2>{home.codeTitle}</h2>
           <p>{home.codeText}</p>
-          <TextLink to="/quiz">{home.takeQuiz}</TextLink>
+          <Link to="/quiz" className="button-blue">
+            <SlideTitle>{home.takeQuiz}</SlideTitle>
+          </Link>
         </div>
         <Terminal label={home.codeLabel} />
       </section>

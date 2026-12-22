@@ -1,35 +1,14 @@
 import { Link } from 'react-router'
-import {
-  ArrowDown,
-  Code,
-  Megaphone,
-  PenTool,
-  ShieldCheck,
-  Users,
-} from 'lucide-react'
+import { ArrowDown } from 'lucide-react'
 import SlideTitle from './SlideTitle.jsx'
-
-// Значок для каждого направления
-const icons = {
-  'software-engineering': Code,
-  'cyber-security': ShieldCheck,
-  management: Users,
-  design: PenTool,
-  marketing: Megaphone,
-}
 
 // Большой блок направления: картинка с одной стороны, текст с другой
 function ProgramRow({ id, number, en, title, image, summary, tags, moreText, planText }) {
-  const Icon = icons[id]
-
   return (
     <article className="program-row">
       <img src={image} alt="" width="900" height="600" loading="lazy" />
       <div className="program-row-text">
         <p className="program-label">
-          <span className="program-icon">
-            <Icon size={20} aria-hidden="true" />
-          </span>
           {String(number).padStart(2, '0')} · {en}
         </p>
         <h2>{title}</h2>
