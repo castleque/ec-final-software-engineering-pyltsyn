@@ -50,17 +50,6 @@ function Home() {
         </div>
       </section>
 
-      <section className="section try">
-        <div>
-          <h2>{home.codeTitle}</h2>
-          <p>{home.codeText}</p>
-          <Link to="/quiz" className="button-blue">
-            <SlideTitle>{home.takeQuiz}</SlideTitle>
-          </Link>
-        </div>
-        <Terminal label={home.codeLabel} />
-      </section>
-
       <section className="section">
         <h2>{home.programsTitle}</h2>
         <div className="programs swipe">
@@ -78,6 +67,16 @@ function Home() {
         </div>
       </section>
 
+      <section className="section" id="admission">
+        <h2>{home.admissionTitle}</h2>
+        <p className="lead">{home.admissionLead}</p>
+        <AdmissionSteps
+          steps={text.admissionSteps}
+          applyText={home.applyOnline}
+          askText={home.askQuestion}
+        />
+      </section>
+
       <section className="section quote">
         <img
           src="/director.jpg"
@@ -92,14 +91,15 @@ function Home() {
         </div>
       </section>
 
-      <section className="section" id="admission">
-        <h2>{home.admissionTitle}</h2>
-        <p className="lead">{home.admissionLead}</p>
-        <AdmissionSteps
-          steps={text.admissionSteps}
-          applyText={home.applyOnline}
-          askText={home.askQuestion}
-        />
+      <section className="section try">
+        <div>
+          <h2>{home.codeTitle}</h2>
+          <p>{home.codeText}</p>
+          <Link to="/quiz" className="button-blue">
+            <SlideTitle>{home.takeQuiz}</SlideTitle>
+          </Link>
+        </div>
+        <Terminal label={home.codeLabel} />
       </section>
     </>
   )
