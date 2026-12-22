@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ArrowLeft } from 'lucide-react'
 import { Link } from 'react-router'
 import { useLanguage } from '../i18n/language.js'
 
@@ -94,7 +95,8 @@ function Quiz() {
           <strong>{quiz.why}.</strong> {question.hint}
         </p>
         {current > 0 && (
-          <button type="button" className="quiz-back" onClick={() => setCurrent(current - 1)}>
+          <button type="button" className="back-button" onClick={() => setCurrent(current - 1)}>
+            <ArrowLeft size={20} aria-hidden="true" />
             {quiz.back}
           </button>
         )}

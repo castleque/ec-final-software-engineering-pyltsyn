@@ -57,7 +57,7 @@ function About() {
         </div>
       </section>
 
-      {/* Фото слева остаётся на месте, справа при прокрутке появляются блоки */}
+      {/* Фото справа остаётся на месте, слева при прокрутке появляются блоки */}
       <section className="section wide skills">
         <img src="/students/practice.jpg" alt="" width="800" height="1000" loading="lazy" />
         <div className="skills-list">
@@ -67,7 +67,6 @@ function About() {
             <article key={skill.id} className="skill">
               <h3>{skill.title}</h3>
               <p>{skill.text}</p>
-              <p className="skill-example">{skill.example}</p>
             </article>
           ))}
         </div>

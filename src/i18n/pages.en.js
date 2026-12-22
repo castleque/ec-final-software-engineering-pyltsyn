@@ -14,7 +14,7 @@ export const pagesEn = {
     studyPlan: 'All subjects by semester',
     studyTechnologies: 'Languages and tools',
     skillsTitle: 'What graduates can do',
-    skillsLead: 'In two years a student learns six things a programmer needs at work. Each one has a simple example.',
+    skillsLead: 'Six things students learn in two years.',
     collegeTitle: 'About the college',
     collegeText:
       'E|C is an engineering college in Bishkek and part of the Light Academy educational network. Students learn on real tasks: every semester there is a team project for a partner company, and every student has a tutor and an industry mentor.',
@@ -29,38 +29,32 @@ export const pagesEn = {
     {
       id: 1,
       title: 'Solve hard problems',
-      text: 'A graduate splits a big task into small parts and solves them one by one.',
-      example: 'For example, an online shop is a catalog, a cart and payment. Each part is built separately and then joined together.',
+      text: 'Splits them into parts and goes step by step.',
     },
     {
       id: 2,
       title: 'Build whole websites',
-      text: 'They can make both what a visitor sees and what works inside.',
-      example: 'For example, a website for booking a doctor: a page with the schedule, a server that takes the booking and a database that stores it.',
+      text: 'From pages to the server and database.',
     },
     {
       id: 3,
       title: 'Work in a team',
-      text: 'Several people work on one program, and it is important not to get in each other’s way.',
-      example: 'For example, Git shows who changed what. Teammates read the code and suggest what to fix.',
+      text: 'Writes and reviews code with others.',
     },
     {
       id: 4,
       title: 'Find bugs',
-      text: 'A graduate writes tests: small programs that check the main one.',
-      example: 'For example, a test clicks “Buy” and checks that the price is right before a customer sees it.',
+      text: 'Checks the program with tests.',
     },
     {
       id: 5,
       title: 'Launch programs online',
-      text: 'A finished program should open for everyone, not only on your own laptop.',
-      example: 'For example, a project is put on a server with Docker, and anyone can open it by a link.',
+      text: 'So that anyone can open them.',
     },
     {
       id: 6,
       title: 'Present their work',
-      text: 'By graduation a student has four projects and knows how to show them.',
-      example: 'For example, at Demo Day the team presents its project to companies. Later this helps in job interviews.',
+      text: 'Shows projects to companies.',
     },
   ],
   history: [

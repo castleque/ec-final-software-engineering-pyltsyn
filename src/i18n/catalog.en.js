@@ -110,7 +110,7 @@ export const catalogEn = {
     result: (score, max) => `Result: ${score} out of ${max}`,
     apply: 'How to apply',
     again: 'Try again',
-    back: '← Back',
+    back: 'Back',
     why: 'Why we ask',
     strengths: 'Your result by topic',
     compare: 'Compare programs',

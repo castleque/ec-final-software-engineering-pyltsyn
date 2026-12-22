@@ -111,7 +111,7 @@ export const catalogKy = {
     result: (score, max) => `Жыйынтык: ${max} упайдан ${score}`,
     apply: 'Кантип тапшырса болот',
     again: 'Кайра өтүү',
-    back: '← Артка',
+    back: 'Артка',
     why: 'Бул суроо эмне үчүн',
     strengths: 'Темалар боюнча жыйынтык',
     compare: 'Багыттарды салыштыруу',
