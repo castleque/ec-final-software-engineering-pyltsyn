@@ -52,17 +52,23 @@ function Roadmap() {
   const target = useRef(null)
   const [current, setCurrent] = useState((course - 1) * 2)
 
+  // Ширина одного шага ленты: от начала семестра до начала следующего
+  function getStep() {
+    const [first, second] = track.current.children
+    return second.offsetLeft - first.offsetLeft
+  }
+
   // Новое направление открывается на том курсе, который выбран
   useEffect(() => {
     const saved = Number(localStorage.getItem('course')) || 1
-    track.current.scrollLeft = (saved - 1) * 2 * track.current.clientWidth
+    track.current.scrollLeft = (saved - 1) * 2 * getStep()
   }, [index])
 
   // Пролистали до семестра — кнопка курса переключается сама
   function handleScroll() {
     const { scrollLeft, clientWidth, scrollWidth } = track.current
     if (scrollWidth <= clientWidth) return
-    const position = Math.round(scrollLeft / clientWidth)
+    const position = Math.round(scrollLeft / getStep())
     // Пока лента едет к выбранному курсу, семестры по пути не считаем
     if (target.current !== null && target.current !== position) return
     target.current = null
@@ -75,9 +81,9 @@ function Roadmap() {
     const first = semesters.findIndex((semester) => semester.course === number)
     setCurrent(first)
     const { clientWidth, scrollWidth, scrollLeft } = track.current
-    if (scrollWidth > clientWidth && Math.round(scrollLeft / clientWidth) !== first) {
+    if (scrollWidth > clientWidth && Math.round(scrollLeft / getStep()) !== first) {
       target.current = first
-      track.current.scrollTo({ left: first * clientWidth, behavior: 'smooth' })
+      track.current.scrollTo({ left: first * getStep(), behavior: 'smooth' })
     }
   }
 

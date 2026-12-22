@@ -2765,9 +2765,9 @@ html {
   .semesters {
     grid-template-columns: none;
     grid-auto-flow: column;
-    grid-auto-columns: 100%;
-    /* Соседний семестр начинается ровно за краем карточки */
-    gap: calc(2 * var(--edge));
+    /* Справа виден край следующего семестра */
+    grid-auto-columns: 88%;
+    gap: 14px;
     margin-inline: calc(-1 * var(--edge));
     padding-inline: var(--edge);
     overflow-x: auto;
@@ -2836,9 +2836,8 @@ html {
     gap: 14px;
     margin-inline: calc(-1 * var(--side));
     /* Снизу место для тени, чтобы прокрутка её не обрезала */
-    margin-top: 0;
     margin-bottom: -32px;
-    padding: 32px var(--side) 40px;
+    padding: 4px var(--side) 40px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-padding-inline: var(--side);
@@ -2861,66 +2860,33 @@ html {
   }
 }
 
-/* Свечение при листании: переходит с карточки на карточку вслед за пальцем */
+/* Белая дымка справа подсказывает, что ряд листается дальше.
+   На последней карточке она исчезает */
+@property --more {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
 @media (max-width: 700px) {
-  @supports (animation-timeline: view()) {
-    .swipe > * {
-      view-timeline: --swipe-card inline;
-    }
-
-    .swipe > :not(.card),
-    .swipe > .profession,
-    .swipe > .project,
-    .swipe .card-image {
-      animation: card-glow linear both;
-      animation-timeline: --swipe-card;
-    }
-
-    /* Учебный план — одна карточка, она светится ярче между семестрами */
-    .roadmap {
-      timeline-scope: --semesters;
-      animation: roadmap-glow linear both;
-      animation-timeline: --semesters;
-    }
-
+  @supports (animation-timeline: scroll()) {
+    .swipe,
     .semesters {
-      scroll-timeline: --semesters inline;
+      mask-image: linear-gradient(to left, transparent, #000000 var(--more));
+      animation: more-cards linear both;
+      animation-timeline: scroll(self inline);
+      animation-range: calc(100% - 80px) 100%;
     }
   }
 }
 
-@keyframes card-glow {
-  0%,
-  15%,
-  92%,
-  100% {
-    box-shadow: 0 6px 24px rgb(27 90 154 / 0.08);
+@keyframes more-cards {
+  from {
+    --more: 76px;
   }
 
-  42%,
-  62% {
-    box-shadow:
-      0 0 0 2px rgb(27 90 154 / 0.25),
-      0 0 26px 4px rgb(27 90 154 / 0.45);
-  }
-}
-
-@keyframes roadmap-glow {
-  0%,
-  33.3%,
-  66.7%,
-  100% {
-    box-shadow:
-      0 0 0 1px rgb(27 90 154 / 0.12),
-      0 0 22px 2px rgb(27 90 154 / 0.25);
-  }
-
-  16.7%,
-  50%,
-  83.3% {
-    box-shadow:
-      0 0 0 2px rgb(27 90 154 / 0.35),
-      0 0 34px 8px rgb(27 90 154 / 0.6);
+  to {
+    --more: 0px;
   }
 }
 
