@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import CategoryFilter from '../components/CategoryFilter.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
+import Steps from '../components/Steps.jsx'
 import { projects, projectCategories } from '../data/projects.js'
 import { useLanguage } from '../i18n/language.js'
 
@@ -31,6 +32,9 @@ function Projects() {
         {visibleProjects.map((project) => (
           <ProjectCard
             key={project.id}
+            scene={project.scene}
+            value={text.projects[project.id]?.value ?? project.value}
+            result={text.projects[project.id]?.result ?? project.result}
             title={text.projects[project.id]?.title ?? project.title}
             category={text.projectCategories[project.category] ?? project.category}
             author={text.projects[project.id]?.author ?? project.author}
@@ -38,6 +42,12 @@ function Projects() {
           />
         ))}
       </div>
+
+      <section className="section">
+        <h2>{projectsPage.stepsTitle}</h2>
+        <p className="lead">{projectsPage.stepsLead}</p>
+        <Steps items={projectsPage.steps} />
+      </section>
     </>
   )
 }

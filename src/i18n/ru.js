@@ -1,8 +1,9 @@
 import { stats, reasons, admissionSteps, facts, skills, mission, history } from '../data/direction.js'
-import { professions, benefits, internshipSteps } from '../data/careers.js'
+import { professions, benefits, internshipFacts, internshipSteps, internshipExamples } from '../data/careers.js'
 import { semesters } from '../data/semesters.js'
 import { faq } from '../data/faq.js'
-import { questions, results } from '../data/quiz.js'
+import { projectSteps } from '../data/projects.js'
+import { topics, questions, results } from '../data/quiz.js'
 
 // Русский — основной язык: данные берём из src/data
 export const ru = {
@@ -31,7 +32,7 @@ export const ru = {
     reasonsTitle: 'Почему стоит учиться здесь?',
     programsTitle: 'Наши направления',
     chooseTitle: 'Не знаете, что выбрать?',
-    chooseText: 'Начните с короткого теста. Семь вопросов помогут понять, подходит ли вам программирование.',
+    chooseText: 'Начните с короткого теста. Десять вопросов помогут понять, подходит ли вам программирование.',
     more: 'Подробнее',
     admissionTitle: 'Четыре шага к поступлению',
     admissionLead:
@@ -61,12 +62,14 @@ export const ru = {
     more: 'Подробнее о программе',
     plan: 'Учебный план',
     factsTitle: 'Срок и формат',
+    factsLead: 'Сколько длится учёба, где она проходит и что вы получите в конце.',
     studyTitle: 'Что изучают',
     studyText: 'За два года вы пройдёте путь от первого кода до запуска готового приложения.',
     studySubjects: 'Java, веб-разработка, базы данных, сети, операционные системы, тестирование и DevOps.',
     studyPlan: 'Все предметы по семестрам',
     studyTechnologies: 'Языки и инструменты',
     skillsTitle: 'Что умеет выпускник',
+    skillsLead: 'Шесть ситуаций, которые бывают на любой работе, и что в них сделает наш выпускник.',
     collegeTitle: 'О колледже',
     collegeText:
       'E|C — инженерный колледж в Бишкеке, часть образовательной сети Light Academy. Здесь учат на реальных задачах: каждый семестр — командный проект для компании-партнёра, у каждого студента есть тьютор и ментор из индустрии.',
@@ -98,7 +101,9 @@ export const ru = {
     title: 'Карьера',
     lead: '87% выпускников находят работу в течение шести месяцев после выпуска.',
     professionsTitle: 'Кем работают выпускники',
+    professionsLead: 'Одна учёба — семь разных профессий. Выбирать сразу не нужно: за два года вы увидите разработку с разных сторон.',
     benefitsTitle: 'Польза для обеих сторон',
+    benefitsLead: 'Колледж и компании работают вместе, и выигрывают обе стороны.',
     partnersTitle: 'Компании-партнёры',
     partnersText: 'У колледжа 62 компании-партнёра. Вот некоторые из них.',
     storiesTitle: 'История студентки',
@@ -107,13 +112,17 @@ export const ru = {
     storyAuthor: 'Айжан Турдубаева, направление «Дизайн», выпуск 2025',
     internshipsTitle: 'Стажировки',
     internshipsText:
-      'Стажировки начинаются со второго курса: 1–3 месяца в офисе или гибридно у компании-партнёра. В четвёртом семестре стажировка входит в учебный план.',
+      'Первая работа ещё до выпуска: реальные задачи, ментор от компании и строчка в резюме. В четвёртом семестре стажировка входит в учебный план.',
+    stepsTitle: 'От резюме до оффера',
+    examplesTitle: 'Примеры стажировок',
   },
   professions,
   benefits,
   // Названия партнёров на русском лежат в src/data/careers.js
   partnerNames: {},
+  internshipFacts,
   internshipSteps,
+  internshipExamples,
   contacts: {
     title: 'Контакты',
     findUs: 'Как нас найти',
@@ -155,6 +164,9 @@ export const ru = {
   projectsPage: {
     title: 'Проекты студентов',
     lead: 'Каждый семестр — командный проект с задачей от компании-партнёра. К выпуску у студента 4 проекта в портфолио.',
+    stepsTitle: 'Как проходит проект',
+    stepsLead: 'Один семестр — один проект. За учёбу этот путь проходят четыре раза, и задачи становятся сложнее.',
+    steps: projectSteps,
   },
   newsPage: {
     menuTitle: 'Новости',
@@ -165,11 +177,16 @@ export const ru = {
   quiz: {
     menuTitle: 'Тест',
     title: 'Подходит ли вам программирование?',
-    lead: 'Семь коротких вопросов. Выбирайте ответ, который больше похож на вас.',
+    lead: 'Десять ситуаций из учёбы и работы. Выбирайте ответ, который больше похож на вас. Это займёт около трёх минут.',
     step: (number, total) => `Вопрос ${number} из ${total}`,
     result: (score, max) => `Результат: ${score} из ${max}`,
     apply: 'Как поступить',
     again: 'Пройти ещё раз',
+    back: '← Назад',
+    why: 'Зачем этот вопрос',
+    strengths: 'Результат по темам',
+    compare: 'Сравнить направления',
+    topics,
     questions,
     results,
   },

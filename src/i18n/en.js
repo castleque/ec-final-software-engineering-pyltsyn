@@ -29,7 +29,7 @@ export const en = {
     reasonsTitle: 'Why study here?',
     programsTitle: 'Our programs',
     chooseTitle: 'Not sure what to choose?',
-    chooseText: 'Start with a short quiz. Seven questions will help you see whether programming is right for you.',
+    chooseText: 'Start with a short quiz. Ten questions will help you see whether programming is right for you.',
     more: 'Learn more',
     admissionTitle: 'Four steps to admission',
     admissionLead:

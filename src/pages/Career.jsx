@@ -1,5 +1,8 @@
-import Card from '../components/Card.jsx'
-import { partners } from '../data/careers.js'
+import { Check } from 'lucide-react'
+import BigFacts from '../components/BigFacts.jsx'
+import Scene from '../components/Scene.jsx'
+import Steps from '../components/Steps.jsx'
+import { partners, professionScenes } from '../data/careers.js'
 import { useLanguage } from '../i18n/language.js'
 
 function Career() {
@@ -14,18 +17,40 @@ function Career() {
 
       <section className="section">
         <h2>{career.professionsTitle}</h2>
-        <div className="cards professions">
+        <p className="lead">{career.professionsLead}</p>
+        <div className="professions">
           {text.professions.map((profession) => (
-            <Card key={profession.id} title={profession.title} subtitle={profession.text} />
+            <article key={profession.id} className="card profession">
+              <Scene name={professionScenes[profession.id]} />
+              <div className="profession-text">
+                <h3>{profession.title}</h3>
+                <p>{profession.text}</p>
+              </div>
+            </article>
           ))}
         </div>
       </section>
 
       <section className="section">
         <h2>{career.benefitsTitle}</h2>
-        <div className="cards">
-          {text.benefits.map((benefit) => (
-            <Card key={benefit.id} title={benefit.title} subtitle={benefit.text} />
+        <p className="lead">{career.benefitsLead}</p>
+        {/* Две стороны — два цвета: студенты синие, компании тёмные */}
+        <div className="sides">
+          {text.benefits.map((side) => (
+            <article key={side.id} className={`side ${side.id}`}>
+              <h3>{side.title}</h3>
+              <ul>
+                {side.items.map((item) => (
+                  <li key={item.title}>
+                    <Check size={22} aria-hidden="true" />
+                    <div>
+                      <strong>{item.title}</strong>
+                      <p>{item.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </article>
           ))}
         </div>
       </section>
@@ -60,12 +85,19 @@ function Career() {
 
       <section className="section">
         <h2>{career.internshipsTitle}</h2>
-        <p>{career.internshipsText}</p>
-        <div className="cards">
-          {text.internshipSteps.map((step) => (
-            <Card key={step.id} title={step.title} subtitle={step.text} />
+        <p className="lead">{career.internshipsText}</p>
+        <BigFacts items={text.internshipFacts} />
+        <h3 className="subtitle">{career.stepsTitle}</h3>
+        <Steps items={text.internshipSteps} />
+        <h3 className="subtitle">{career.examplesTitle}</h3>
+        <ul className="examples">
+          {text.internshipExamples.map((example) => (
+            <li key={example.id}>
+              <strong>{example.title}</strong>
+              {example.text}
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
     </>
   )

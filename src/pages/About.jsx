@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
-import Points from '../components/Points.jsx'
+import BigFacts from '../components/BigFacts.jsx'
+import Logo from '../components/Logo.jsx'
 import ProgramRow from '../components/ProgramRow.jsx'
 import TextLink from '../components/TextLink.jsx'
 import { programs } from '../data/programs.js'
@@ -36,7 +37,8 @@ function About() {
 
       <section className="section wide">
         <h2>{about.factsTitle}</h2>
-        <Points items={text.facts} />
+        <p className="lead">{about.factsLead}</p>
+        <BigFacts items={text.facts} />
       </section>
 
       {/* Фото слева, справа заголовок, короткий текст и кнопки */}
@@ -55,9 +57,22 @@ function About() {
         </div>
       </section>
 
-      <section className="section wide">
-        <h2>{about.skillsTitle}</h2>
-        <Points items={text.skills} />
+      {/* Слева заголовок и фото остаются на виду, справа листаются навыки */}
+      <section className="section wide skills">
+        <div className="skills-side">
+          <h2>{about.skillsTitle}</h2>
+          <p>{about.skillsLead}</p>
+          <img src="/students/practice.jpg" alt="" width="800" height="1000" loading="lazy" />
+        </div>
+        <div className="skills-list">
+          {text.skills.map((skill) => (
+            <article key={skill.id} className="skill">
+              <p className="skill-need">{skill.need}</p>
+              <h3>{skill.title}</h3>
+              <p>{skill.text}</p>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section className="section wide">
@@ -69,15 +84,21 @@ function About() {
             <p>{about.collegeText}</p>
           </div>
         </div>
-        <Points items={text.history} />
+        <BigFacts items={text.history} />
       </section>
 
       <section className="section wide">
         <h2>{about.missionTitle}</h2>
-        <Points
-          columns={2}
-          items={text.mission.map(({ id, label, title, text }) => ({ id, title: label, lead: title, text }))}
-        />
+        <div className="mission">
+          {text.mission.map((item) => (
+            <article key={item.id}>
+              <Logo className="mission-logo" />
+              <p className="mission-label">{item.label}</p>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
       </section>
     </>
   )
