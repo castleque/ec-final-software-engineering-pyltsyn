@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import Logo from '../components/Logo.jsx'
 import Card from '../components/Card.jsx'
 import Terminal from '../components/Terminal.jsx'
 import ProgramCard from '../components/ProgramCard.jsx'
@@ -17,6 +18,7 @@ function Home() {
     <>
       <title>{`${home.direction} | ${text.college}`}</title>
       <section className="hero">
+        <Logo className="hero-logo" />
         <div className="hero-content">
           <p className="hero-label">{home.direction}</p>
           <h1>{home.title}</h1>
@@ -25,7 +27,6 @@ function Home() {
             <SlideTitle>{home.apply}</SlideTitle>
           </Link>
         </div>
-        <img src="/students/hero.jpg" alt="" width="1600" height="1067" fetchPriority="high" />
       </section>
 
       <section className="stats">
