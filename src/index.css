@@ -426,6 +426,17 @@ main {
     width: 44px;
     height: 44px;
   }
+
+  /* Длинное слово не должно сдвигать стрелки */
+  .roadmap-program div {
+    min-width: 0;
+  }
+
+  .roadmap-program h2 {
+    font-size: 17px;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
 }
 
 .roadmap-top {
