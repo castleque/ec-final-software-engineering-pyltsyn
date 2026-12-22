@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import Card from '../components/Card.jsx'
 import ProgramRow from '../components/ProgramRow.jsx'
-import { facts, mission, history } from '../data/direction.js'
+import { facts, skills, mission, history } from '../data/direction.js'
 import { programs } from '../data/programs.js'
 
 function About() {
@@ -45,6 +45,15 @@ function About() {
           Все предметы по семестрам — в <Link to="/plan">учебном плане</Link>, а
           языки и инструменты — на странице <Link to="/technologies">«Технологии»</Link>.
         </p>
+      </section>
+
+      <section className="section">
+        <h2>Что умеет выпускник</h2>
+        <div className="cards">
+          {skills.map((skill) => (
+            <Card key={skill.id} title={skill.title} subtitle={skill.text} />
+          ))}
+        </div>
       </section>
 
       <section className="section">
