@@ -1,6 +1,6 @@
 // Источник: college.edu.kg/student-life/project-based-learning
 // и учебный план направления (проект 2 семестра)
-// scene — рисунок из components/Scene.jsx, value и result — итог проекта
+// value и result — итог проекта
 export const projects = [
   {
     id: 1,
@@ -8,7 +8,6 @@ export const projects = [
     category: 'Мобильное',
     author: 'Студенческая команда E|C',
     text: 'Приложение помогает родителям найти детский сад.',
-    scene: 'map',
     value: '1 200',
     result: 'пользователей',
   },
@@ -18,7 +17,6 @@ export const projects = [
     category: 'Мобильное',
     author: 'Студенческая команда E|C',
     text: 'Сервис, где студенты находят подработку. «Жумуш» по-кыргызски — «работа».',
-    scene: 'jobs',
     value: '1 000',
     result: 'пользователей',
   },
@@ -28,7 +26,6 @@ export const projects = [
     category: 'Кибербезопасность',
     author: 'Студенческая команда E|C',
     text: 'Команда проверила сеть школы и закрыла слабые места, через которые её могли взломать.',
-    scene: 'net',
     value: '12',
     result: 'уязвимостей закрыто',
   },
@@ -38,7 +35,6 @@ export const projects = [
     category: 'Веб',
     author: 'Студенты 1 курса SE',
     text: 'Система для учёбы в школе. Командный проект второго семестра.',
-    scene: 'lms',
     value: 'React и SQL',
     result: 'технологии проекта',
   },

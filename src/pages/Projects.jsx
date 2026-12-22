@@ -32,7 +32,6 @@ function Projects() {
         {visibleProjects.map((project) => (
           <ProjectCard
             key={project.id}
-            scene={project.scene}
             value={text.projects[project.id]?.value ?? project.value}
             result={text.projects[project.id]?.result ?? project.result}
             title={text.projects[project.id]?.title ?? project.title}

@@ -1,4 +1,4 @@
-// Рисунки к профессиям и проектам. Нарисованы кодом (SVG), поэтому всегда чёткие.
+// Рисунки к профессиям. Нарисованы кодом (SVG), поэтому всегда чёткие.
 // Тексты внутри — только код и цифры, их не нужно переводить
 const C = { dark: '#0b1526', panel: '#16263f', blue: '#1b5a9a', sky: '#8fb8e0', soft: '#e1ebf5', white: '#ffffff', green: '#5fc992' }
 
@@ -114,53 +114,6 @@ const scenes = {
       <rect x="46" y="32" width="156" height="116" fill="none" stroke={C.sky} strokeWidth="2" />
       {[[46, 32], [202, 32], [46, 148], [202, 148]].map(([x, y]) => <rect key={`${x}${y}`} x={x - 4} y={y - 4} width="8" height="8" fill={C.white} />)}
       {[C.blue, C.sky, C.soft, C.green].map((color, i) => <circle key={color} cx="246" cy={46 + i * 30} r="11" fill={color} />)}
-    </>
-  ) },
-  // KidzGo: детские сады на карте
-  map: { background: C.soft, drawing: (
-    <Phone>
-      <path d="M114 78l92-22M114 128l92 14M150 24v190" stroke={C.soft} strokeWidth="9" />
-      {[[138, 60], [182, 96], [146, 142]].map(([x, y], i) => (
-        <g key={x} transform={`translate(${x} ${y})`} fill={i === 1 ? C.blue : C.sky}>
-          <path d="M0 16C-9 5-12 0-12-5a12 12 0 0 1 24 0C12 0 9 5 0 16z" />
-          <circle cy="-5" r="4.5" fill={C.white} />
-        </g>
-      ))}
-    </Phone>
-  ) },
-  // JumushTap: список подработок
-  jobs: { background: C.blue, drawing: (
-    <Phone>
-      {[40, 84, 128].map((y, i) => (
-        <g key={y}>
-          <rect x="122" y={y} width="76" height="36" rx="9" fill={C.soft} />
-          <circle cx="136" cy={y + 18} r="8" fill={i ? C.sky : C.blue} />
-          <Lines items={[[150, y + 10, 40, C.dark], [150, y + 21, 26, C.sky]]} height={6} />
-        </g>
-      ))}
-    </Phone>
-  ) },
-  // SafeNet: сеть школы под защитой
-  net: { background: C.dark, drawing: (
-    <>
-      <path d="M160 90L70 48M160 90l90-42M160 90l-90 48M160 90l90 48" stroke={C.blue} strokeWidth="4" />
-      {[[70, 48], [250, 48], [70, 138], [250, 138]].map(([x, y]) => (
-        <g key={`${x}${y}`}>
-          <rect x={x - 22} y={y - 15} width="44" height="30" rx="7" fill={C.panel} stroke={C.sky} strokeWidth="2" />
-          <circle cx={x} cy={y} r="4" fill={C.green} />
-        </g>
-      ))}
-      <path d="M160 46l36 13v28c0 24-15 38-36 48-21-10-36-24-36-48V59z" fill={C.blue} stroke={C.sky} strokeWidth="3" />
-      <path d="M144 90l12 13 21-25" fill="none" stroke={C.white} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
-    </>
-  ) },
-  // LMS: уроки и успеваемость
-  lms: { background: C.sky, drawing: (
-    <>
-      <Window fill={C.white} dots={C.sky} />
-      <rect x="40" y="58" width="60" height="142" fill={C.soft} />
-      <Lines items={[[52, 74, 34, C.blue], [52, 92, 34, C.sky], [52, 110, 34, C.sky], [118, 70, 70, C.dark]]} />
-      {[[122, 40], [150, 62], [178, 50], [206, 78], [234, 92]].map(([x, h]) => <rect key={x} x={x} y={190 - h} width="18" height={h} rx="5" fill={h > 70 ? C.blue : C.sky} />)}
     </>
   ) },
 }

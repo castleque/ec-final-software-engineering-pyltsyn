@@ -951,10 +951,17 @@ a {
     gap: clamp(32px, 4vw, 72px);
   }
 
+  /* Фото вытянуто вниз до конца списка */
   .skills-side {
-    position: sticky;
-    top: 96px;
-    align-self: start;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .skills-side img {
+    flex: 1;
+    min-height: 0;
+    aspect-ratio: auto;
+    object-position: 42% 50%;
   }
 }
 
@@ -968,7 +975,7 @@ a {
 .mission article {
   position: relative;
   overflow: hidden;
-  padding: clamp(32px, 5vw, 80px) clamp(24px, 5vw, 80px);
+  padding: clamp(28px, 3vw, 48px);
   border-radius: var(--radius);
   background: var(--dark);
   box-shadow: 0 14px 36px rgb(30 50 120 / 0.24);
@@ -984,7 +991,7 @@ a {
   position: absolute;
   right: -4%;
   bottom: -14%;
-  width: 34%;
+  width: 44%;
   color: var(--dark-soft);
 }
 
@@ -998,19 +1005,19 @@ a {
 }
 
 .mission h3 {
-  max-width: 20ch;
-  margin: 0 0 24px;
+  max-width: 24ch;
+  margin: 0 0 16px;
   text-wrap: balance;
   color: #ffffff;
-  font-size: clamp(32px, 4.6vw, 72px);
-  line-height: 1.08;
+  font-size: clamp(26px, 2.4vw, 38px);
+  line-height: 1.15;
   letter-spacing: -0.03em;
 }
 
 .mission p {
   max-width: 54ch;
   margin: 0;
-  font-size: clamp(18px, 1.4vw, 23px);
+  font-size: clamp(17px, 1.2vw, 19px);
 }
 
 .mission .mission-label {
@@ -1023,7 +1030,13 @@ a {
   color: #ffffff;
 }
 
-/* Рисунки профессий и проектов */
+@media (min-width: 800px) {
+  .mission {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Рисунки профессий */
 .scene {
   display: block;
   width: 100%;
@@ -1150,18 +1163,24 @@ a {
   font-size: clamp(22px, 1.9vw, 30px);
 }
 
-/* Шаги: номера соединены линией, цель в конце синяя */
+/* Шаги: белый блок, линия идёт через номера до правого края */
 .steps {
   display: grid;
-  gap: 0;
   margin: 28px 0 0;
-  padding: 0;
+  padding: clamp(28px, 3.6vw, 52px);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
   list-style: none;
 }
 
 .steps li {
   position: relative;
-  padding: 0 0 28px 72px;
+  padding: 0 0 32px 80px;
+}
+
+.steps li:last-child {
+  padding-bottom: 0;
 }
 
 .step-number {
@@ -1171,12 +1190,12 @@ a {
   z-index: 1;
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
-  background: var(--surface);
-  box-shadow: var(--shadow);
+  background: var(--blue-soft);
   color: var(--blue);
+  font-size: 24px;
   font-weight: 700;
 }
 
@@ -1187,22 +1206,23 @@ a {
 
 .steps li:not(:last-child)::before {
   position: absolute;
-  top: 24px;
-  bottom: -24px;
-  left: 23px;
-  width: 2px;
-  background: #bcd0e5;
+  top: 30px;
+  bottom: -30px;
+  left: 28px;
+  width: 4px;
+  background: var(--blue-soft);
   content: '';
 }
 
 .steps h3 {
   margin: 0 0 8px;
-  padding-top: 10px;
-  font-size: clamp(20px, 1.6vw, 24px);
+  padding-top: 14px;
+  font-size: clamp(22px, 1.8vw, 28px);
 }
 
 .steps p {
   margin: 0;
+  font-size: clamp(17px, 1.25vw, 20px);
 }
 
 @media (min-width: 800px) {
@@ -1211,38 +1231,53 @@ a {
     grid-auto-flow: column;
   }
 
-  .steps li {
-    padding: 64px 32px 0 0;
+  .steps li,
+  .steps li:last-child {
+    padding: 76px 32px 0 0;
   }
 
+  /* У последнего шага линия тоже есть: полоска занимает всю ширину блока */
+  .steps li::before,
   .steps li:not(:last-child)::before {
-    top: 23px;
+    position: absolute;
+    top: 28px;
     right: 0;
     bottom: auto;
-    left: 48px;
+    left: 0;
     width: auto;
-    height: 2px;
+    height: 4px;
+    background: var(--blue-soft);
+    content: '';
+  }
+
+  .steps li:last-child::before {
+    border-radius: 4px;
   }
 }
 
 .examples {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: var(--gap);
-  margin: 20px 0 0;
+  margin: 24px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .examples li {
-  padding: 20px var(--pad);
+  padding: clamp(26px, 2.6vw, 40px);
   border-radius: var(--radius);
   background: var(--surface);
+  font-size: clamp(18px, 1.3vw, 21px);
 }
 
 .examples strong {
   display: block;
+  margin-bottom: 10px;
   color: var(--ink);
+  font-size: clamp(23px, 1.9vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 /* «Что изучают» и «О колледже»: большое фото с одной стороны, текст с другой */
@@ -1417,8 +1452,41 @@ a {
   grid-template-columns: repeat(auto-fill, minmax(max(min(300px, 100%), 45%), 1fr));
 }
 
-.project h2 {
-  margin-top: 12px;
+/* Тёмная обложка с логотипом, как главный экран */
+.project-cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(200px, 19vw, 320px);
+  overflow: hidden;
+  padding: var(--pad);
+  background: var(--dark);
+}
+
+.project-logo {
+  position: absolute;
+  right: -6%;
+  bottom: -14%;
+  width: 58%;
+  color: var(--dark-soft);
+}
+
+.project-cover p,
+.project-cover h2 {
+  position: relative;
+}
+
+.project-cover p {
+  margin-bottom: 8px;
+  color: #8fb8e0;
+  font-weight: 700;
+}
+
+.project-cover h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(32px, 3.4vw, 56px);
 }
 
 .project .project-result {
