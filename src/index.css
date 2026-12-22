@@ -951,15 +951,8 @@ a.button-blue {
   background: var(--surface);
 }
 
-.admission-step-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 20px;
-  color: var(--blue);
-}
-
 .admission-step-number {
+  margin-bottom: 20px;
   display: grid;
   place-items: center;
   width: 52px;
