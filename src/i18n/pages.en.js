@@ -3,7 +3,7 @@ export const pagesEn = {
   about: {
     title: 'About the program',
     lead: 'Software Engineering teaches you to build websites, apps and services: from algorithms and your first code to teamwork on a real product.',
-    programsLabel: 'College programs',
+    programsTitle: 'Other college programs',
     more: 'About the program',
     plan: 'Curriculum',
     factsTitle: 'Length and format',

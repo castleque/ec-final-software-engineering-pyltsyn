@@ -6,6 +6,9 @@ import TextLink from '../components/TextLink.jsx'
 import { programs } from '../data/programs.js'
 import { useLanguage } from '../i18n/language.js'
 
+// Вся страница о программной инженерии, остальные направления — в конце
+const otherPrograms = programs.filter((program) => program.id !== 'software-engineering')
+
 function About() {
   const { text } = useLanguage()
   const { about } = text
@@ -15,23 +18,6 @@ function About() {
       <title>{`${about.title} | ${text.college}`}</title>
       <h1>{about.title}</h1>
       <p className="lead">{about.lead}</p>
-
-      <section className="section program-rows" aria-label={about.programsLabel}>
-        {programs.map((program, index) => (
-          <ProgramRow
-            key={program.id}
-            id={program.id}
-            number={index + 1}
-            en={program.en}
-            image={program.image}
-            title={text.programs[program.id]?.title ?? program.title}
-            summary={text.programs[program.id]?.summary ?? program.summary}
-            tags={text.programs[program.id]?.tags ?? program.tags}
-            moreText={about.more}
-            planText={about.plan}
-          />
-        ))}
-      </section>
 
       <section className="section">
         <h2>{about.factsTitle}</h2>
@@ -92,6 +78,25 @@ function About() {
               <h3>{item.title}</h3>
               <p>{item.text}</p>
             </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section">
+        <h2>{about.programsTitle}</h2>
+        <div className="program-rows">
+          {otherPrograms.map((program) => (
+            <ProgramRow
+              key={program.id}
+              id={program.id}
+              en={program.en}
+              image={program.image}
+              title={text.programs[program.id]?.title ?? program.title}
+              summary={text.programs[program.id]?.summary ?? program.summary}
+              tags={text.programs[program.id]?.tags ?? program.tags}
+              moreText={about.more}
+              planText={about.plan}
+            />
           ))}
         </div>
       </section>

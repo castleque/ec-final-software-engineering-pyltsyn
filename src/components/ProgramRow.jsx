@@ -3,15 +3,13 @@ import { ArrowDown } from 'lucide-react'
 import SlideTitle from './SlideTitle.jsx'
 
 // Большой блок направления: картинка с одной стороны, текст с другой
-function ProgramRow({ id, number, en, title, image, summary, tags, moreText, planText }) {
+function ProgramRow({ id, en, title, image, summary, tags, moreText, planText }) {
   return (
     <article className="program-row">
       <img src={image} alt="" width="900" height="600" loading="lazy" />
       <div className="program-row-text">
-        <p className="program-label">
-          {String(number).padStart(2, '0')} · {en}
-        </p>
-        <h2>{title}</h2>
+        <p className="program-label">{en}</p>
+        <h3>{title}</h3>
         <p className="program-summary">{summary}</p>
         <ul className="program-tags">
           {tags.map((tag) => (
