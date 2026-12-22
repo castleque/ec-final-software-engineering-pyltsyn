@@ -2861,7 +2861,7 @@ html {
 }
 
 /* Белая дымка справа подсказывает, что ряд листается дальше.
-   На последней карточке она исчезает */
+   Пока листают и на последней карточке её нет, это решает SwipeHint.jsx */
 @property --more {
   syntax: '<length>';
   inherits: false;
@@ -2869,24 +2869,17 @@ html {
 }
 
 @media (max-width: 700px) {
-  @supports (animation-timeline: scroll()) {
-    .swipe,
-    .semesters {
-      mask-image: linear-gradient(to left, transparent, #000000 var(--more));
-      animation: more-cards linear both;
-      animation-timeline: scroll(self inline);
-      animation-range: calc(100% - 80px) 100%;
-    }
-  }
-}
-
-@keyframes more-cards {
-  from {
+  .swipe,
+  .semesters {
     --more: 76px;
+    mask-image: linear-gradient(to left, transparent, #000000 var(--more));
+    transition: --more 0.3s ease;
   }
 
-  to {
+  [data-hint='none'] {
     --more: 0px;
+    mask-image: none;
+    transition: none;
   }
 }
 
