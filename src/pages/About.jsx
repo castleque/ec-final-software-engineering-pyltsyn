@@ -46,8 +46,9 @@ function About() {
         <img src="/students/coding.jpg" alt="" width="1500" height="1000" loading="lazy" />
         <div className="study-text">
           <h2>{about.studyTitle}</h2>
-          <p>{about.studyText}</p>
-          <p>{about.studySubjects}</p>
+          <p>
+            {about.studyText} {about.studySubjects}
+          </p>
           <div className="study-links">
             <Link to="/plan" className="button-blue">
               {about.studyPlan}
