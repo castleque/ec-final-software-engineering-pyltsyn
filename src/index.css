@@ -173,6 +173,18 @@ main {
   display: none;
 }
 
+/* Ссылки под блоком «Что изучают» */
+.study-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.study-links a {
+  color: var(--blue);
+  font-weight: 500;
+}
+
 .language-notice {
   margin: 0 0 24px;
   padding: 12px 20px;

@@ -1,40 +1,42 @@
 import Card from '../components/Card.jsx'
-import { professions, benefits, partners, internshipSteps } from '../data/careers.js'
+import { partners } from '../data/careers.js'
+import { useLanguage } from '../i18n/language.js'
 
 function Career() {
+  const { text } = useLanguage()
+  const { career } = text
+
   return (
     <>
-      <title>Карьера | Инженерный колледж E|C</title>
-      <h1>Карьера</h1>
-      <p className="lead">
-        87% выпускников находят работу в течение шести месяцев после выпуска.
-      </p>
+      <title>{`${career.title} | ${text.college}`}</title>
+      <h1>{career.title}</h1>
+      <p className="lead">{career.lead}</p>
 
       <section className="section">
-        <h2>Кем работают выпускники</h2>
+        <h2>{career.professionsTitle}</h2>
         <div className="cards professions">
-          {professions.map((profession) => (
+          {text.professions.map((profession) => (
             <Card key={profession.id} title={profession.title} subtitle={profession.text} />
           ))}
         </div>
       </section>
 
       <section className="section">
-        <h2>Польза для обеих сторон</h2>
+        <h2>{career.benefitsTitle}</h2>
         <div className="cards">
-          {benefits.map((benefit) => (
+          {text.benefits.map((benefit) => (
             <Card key={benefit.id} title={benefit.title} subtitle={benefit.text} />
           ))}
         </div>
       </section>
 
       <section className="section">
-        <h2>Компании-партнёры</h2>
-        <p>У колледжа 62 компании-партнёра. Вот некоторые из них.</p>
+        <h2>{career.partnersTitle}</h2>
+        <p>{career.partnersText}</p>
         <ul className="partners">
           {partners.map((partner) => (
             <li key={partner.id}>
-              <img src={partner.logo} alt={partner.name} width="360" height="169" loading="lazy" />
+              <img src={partner.logo} alt={text.partnerNames[partner.id] ?? partner.name} width="360" height="169" loading="lazy" />
             </li>
           ))}
         </ul>
@@ -42,36 +44,27 @@ function Career() {
 
       {/* Источник: college.edu.kg/student-life */}
       <section className="section">
-        <h2>Истории студентов</h2>
+        <h2>{career.storiesTitle}</h2>
         <div className="quote story">
           <img
             src="/student-aizhan.jpg"
-            alt="Айжан Турдубаева"
+            alt={career.storyName}
             width="600"
             height="900"
             loading="lazy"
           />
           <div className="quote-text">
-            <p>
-              «E|C дал мне больше, чем диплом: уверенность, сильную команду и
-              первый реальный проект. Я уже работаю дизайнером, а путь только
-              начинается».
-            </p>
-            <p className="quote-author">
-              Айжан Турдубаева, направление «Дизайн», выпуск 2025
-            </p>
+            <p>{career.story}</p>
+            <p className="quote-author">{career.storyAuthor}</p>
           </div>
         </div>
       </section>
 
       <section className="section">
-        <h2>Стажировки</h2>
-        <p>
-          Стажировки начинаются со второго курса: 1–3 месяца в офисе или гибридно
-          у компании-партнёра. В четвёртом семестре стажировка входит в учебный план.
-        </p>
+        <h2>{career.internshipsTitle}</h2>
+        <p>{career.internshipsText}</p>
         <div className="cards">
-          {internshipSteps.map((step) => (
+          {text.internshipSteps.map((step) => (
             <Card key={step.id} title={step.title} subtitle={step.text} />
           ))}
         </div>

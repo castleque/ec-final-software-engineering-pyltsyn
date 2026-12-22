@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react'
-import { semesters } from '../data/semesters.js'
+import { useLanguage } from '../i18n/language.js'
 
 const courses = [1, 2]
 
 function Roadmap() {
+  const { text } = useLanguage()
+  const { plan } = text
+
   // Курс берём из localStorage, чтобы сайт запомнил выбор
   const [course, setCourse] = useState(
     () => Number(localStorage.getItem('course')) || 1,
@@ -14,14 +17,14 @@ function Roadmap() {
     localStorage.setItem('course', course)
   }, [course])
 
-  const visibleSemesters = semesters.filter(
+  const visibleSemesters = text.semesters.filter(
     (semester) => semester.course === course,
   )
 
   return (
     <section className="roadmap">
       <div className="roadmap-top">
-        <h2>{course} курс</h2>
+        <h2>{plan.course(course)}</h2>
         <div className="roadmap-buttons">
           {courses.map((number) => (
             <button
@@ -29,7 +32,7 @@ function Roadmap() {
               type="button"
               className={number === course ? 'active' : ''}
               aria-pressed={number === course}
-              aria-label={`${number} курс`}
+              aria-label={plan.course(number)}
               onClick={() => setCourse(number)}
             >
               {number}
@@ -41,7 +44,7 @@ function Roadmap() {
       <div className="semesters">
         {visibleSemesters.map((semester) => (
           <article key={semester.id} className="semester">
-            <p className="semester-number">{semester.id} семестр</p>
+            <p className="semester-number">{plan.semester(semester.id)}</p>
             <h3>{semester.title}</h3>
             <p className="semester-goal">{semester.goal}</p>
             <ul className="subjects">
@@ -53,7 +56,7 @@ function Roadmap() {
               ))}
             </ul>
             <p className="semester-result">
-              <strong>Итог семестра:</strong> {semester.result}
+              <strong>{plan.result}</strong> {semester.result}
             </p>
           </article>
         ))}

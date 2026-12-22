@@ -18,7 +18,7 @@ import NotFound from './pages/NotFound.jsx'
 import { useLanguage } from './i18n/language.js'
 
 // Страницы, которые пока есть только на русском
-const russianPages = ['/about', '/plan', '/technologies', '/teachers', '/career', '/projects', '/news', '/programs', '/quiz']
+const russianPages = ['/technologies', '/teachers', '/projects', '/news', '/programs', '/quiz']
 
 function App() {
   const { language, text } = useLanguage()

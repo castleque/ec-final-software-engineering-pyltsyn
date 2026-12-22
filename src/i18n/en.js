@@ -1,4 +1,7 @@
+import { pagesEn } from './pages.en.js'
+
 export const en = {
+  ...pagesEn,
   college: 'Engineering College E|C',
   footer: 'Engineering College, Software Engineering program',
   onlyRussian: 'This page is available only in Russian for now.',
@@ -99,22 +102,32 @@ export const en = {
     'software-engineering': {
       title: 'Software Engineering',
       short: 'Designing, building, testing and maintaining software systems. Git, code review and teamwork.',
+      summary: 'Designing, building, testing and maintaining scalable systems. Git, code review, teamwork and project management.',
+      tags: ['Front-end', 'Back-end', 'Full-stack', 'DevOps', 'QA'],
     },
     'cyber-security': {
       title: 'Cyber Security',
       short: 'Ethical hacking, network security, cryptography and risk management based on real cases.',
+      summary: 'Ethical hacking, network security, cryptography and risk management, with real cases and lab practice.',
+      tags: ['Pentester', 'SOC analyst', 'Network Security', 'Security consultant'],
     },
     management: {
       title: 'Management in IT',
       short: 'Managing teams, projects and business processes. Leadership, communication and analysis of results.',
+      summary: 'Managing teams, projects and business processes. Leadership, communication and analysis of results.',
+      tags: ['Project manager', 'Operations', 'Team Lead', 'Business Dev', 'Entrepreneur'],
     },
     design: {
       title: 'Industrial Design',
       short: 'Graphic and digital design, branding and UX/UI. Human-centered solutions.',
+      summary: 'Graphic and digital design, branding and UX/UI. Human-centered solutions.',
+      tags: ['UI/UX', 'Product design', 'Brand design', 'Motion'],
     },
     marketing: {
       title: 'Marketing',
       short: 'Digital marketing, social media, brand building and consumer behavior.',
+      summary: 'Digital marketing, social media, brand building and consumer behavior.',
+      tags: ['SMM', 'Performance', 'Brand manager', 'Content', 'Analytics'],
     },
   },
   contacts: {

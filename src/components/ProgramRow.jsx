@@ -19,7 +19,7 @@ const icons = {
 }
 
 // Большой блок направления: картинка с одной стороны, текст с другой
-function ProgramRow({ id, number, en, title, image, summary, tags }) {
+function ProgramRow({ id, number, en, title, image, summary, tags, moreText, planText }) {
   const Icon = icons[id]
 
   return (
@@ -41,10 +41,10 @@ function ProgramRow({ id, number, en, title, image, summary, tags }) {
         </ul>
         <div className="program-actions">
           <Link to={`/programs/${id}`} className="button-blue">
-            Подробнее о программе <ArrowRight size={18} aria-hidden="true" />
+            {moreText} <ArrowRight size={18} aria-hidden="true" />
           </Link>
           <Link to={`/programs/${id}#plan`} className="program-plan-link">
-            Учебный план <ArrowDown size={16} aria-hidden="true" />
+            {planText} <ArrowDown size={16} aria-hidden="true" />
           </Link>
         </div>
       </div>

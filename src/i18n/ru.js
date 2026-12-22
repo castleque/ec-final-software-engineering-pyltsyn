@@ -1,4 +1,6 @@
-import { stats, reasons, admissionSteps } from '../data/direction.js'
+import { stats, reasons, admissionSteps, facts, skills, mission, history } from '../data/direction.js'
+import { professions, benefits, internshipSteps } from '../data/careers.js'
+import { semesters } from '../data/semesters.js'
 import { faq } from '../data/faq.js'
 
 // Русский — основной язык: данные берём из src/data
@@ -49,6 +51,63 @@ export const ru = {
   admissionSteps,
   // Названия и описания направлений на русском лежат в src/data/programs.js
   programs: {},
+  about: {
+    title: 'О направлении',
+    lead: 'Программная инженерия учит создавать сайты, приложения и сервисы: от алгоритмов и первого кода до командной работы над реальным продуктом.',
+    programsLabel: 'Направления колледжа',
+    more: 'Подробнее о программе',
+    plan: 'Учебный план',
+    factsTitle: 'Срок и формат',
+    studyTitle: 'Что изучают',
+    studyText: 'Java, веб-разработку, компьютерные сети, операционные системы, базы данных, тестирование и DevOps.',
+    studyPlan: 'Все предметы по семестрам',
+    studyTechnologies: 'Языки и инструменты',
+    skillsTitle: 'Что умеет выпускник',
+    collegeTitle: 'О колледже',
+    collegeText:
+      'E|C — инженерный колледж в Бишкеке, часть образовательной сети Light Academy. Здесь учат на реальных задачах: каждый семестр — командный проект для компании-партнёра, у каждого студента есть тьютор и ментор из индустрии.',
+    missionTitle: 'Миссия и видение',
+  },
+  facts,
+  skills,
+  history,
+  mission,
+  plan: {
+    title: 'Учебный план',
+    lead: 'Программа длится два года: четыре семестра, в каждом новый уровень и свой проект. Выберите курс и посмотрите, что изучают и что вы будете уметь в конце семестра.',
+    source: 'Учебный план взят с официального сайта колледжа:',
+    course: (number) => `${number} курс`,
+    semester: (number) => `${number} семестр`,
+    result: 'Итог семестра:',
+  },
+  // Источник: college.edu.kg/academics/software-engineering
+  planFacts: [
+    { id: 1, title: '2 года', text: 'срок обучения' },
+    { id: 2, title: '4 семестра', text: 'по два на каждом курсе' },
+    { id: 3, title: '70%', text: 'занятий — практика' },
+    { id: 4, title: 'Диплом', text: 'государственного образца' },
+  ],
+  semesters,
+  career: {
+    title: 'Карьера',
+    lead: '87% выпускников находят работу в течение шести месяцев после выпуска.',
+    professionsTitle: 'Кем работают выпускники',
+    benefitsTitle: 'Польза для обеих сторон',
+    partnersTitle: 'Компании-партнёры',
+    partnersText: 'У колледжа 62 компании-партнёра. Вот некоторые из них.',
+    storiesTitle: 'Истории студентов',
+    storyName: 'Айжан Турдубаева',
+    story: '«E|C дал мне больше, чем диплом: уверенность, сильную команду и первый реальный проект. Я уже работаю дизайнером, а путь только начинается».',
+    storyAuthor: 'Айжан Турдубаева, направление «Дизайн», выпуск 2025',
+    internshipsTitle: 'Стажировки',
+    internshipsText:
+      'Стажировки начинаются со второго курса: 1–3 месяца в офисе или гибридно у компании-партнёра. В четвёртом семестре стажировка входит в учебный план.',
+  },
+  professions,
+  benefits,
+  // Названия партнёров на русском лежат в src/data/careers.js
+  partnerNames: {},
+  internshipSteps,
   contacts: {
     title: 'Контакты',
     findUs: 'Как нас найти',
