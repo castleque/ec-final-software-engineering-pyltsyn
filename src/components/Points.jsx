@@ -1,4 +1,4 @@
-// Короткие пункты в колонках: заголовок и текст под тонкой линией
+// Короткие пункты в белых блоках: заголовок и текст
 function Points({ items, columns = 3 }) {
   return (
     <div className={columns === 2 ? 'points two' : 'points'}>

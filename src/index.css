@@ -692,7 +692,7 @@ a {
 .points {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(max(240px, 28%), 1fr));
-  gap: 32px clamp(24px, 3vw, 48px);
+  gap: var(--gap);
   margin-top: 28px;
 }
 
@@ -701,8 +701,9 @@ a {
 }
 
 .point {
-  padding-top: 20px;
-  border-top: 1px solid #c9d6e6;
+  padding: var(--pad);
+  border-radius: var(--radius);
+  background: var(--surface);
 }
 
 .point h3 {
@@ -1786,7 +1787,7 @@ html {
    картинка по очереди слева и справа, как на college.edu.kg/academics */
 .program-rows {
   display: grid;
-  gap: 56px;
+  gap: 24px;
   margin-top: 28px;
 }
 
@@ -1795,6 +1796,12 @@ html {
   grid-template-columns: 1fr 1fr;
   gap: clamp(24px, 5vw, 64px);
   align-items: center;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: var(--radius);
+}
+
+.program-row:nth-child(even) {
+  background: var(--surface);
 }
 
 .program-row:nth-child(even) img {
@@ -1873,8 +1880,12 @@ html {
 }
 
 @media (max-width: 800px) {
-  .program-row {
+  /* На телефоне без белой подложки у чётных блоков: все направления одинаковые */
+  .program-row,
+  .program-row:nth-child(even) {
     grid-template-columns: 1fr;
+    padding: 0;
+    background: none;
   }
 
   .program-rows {
