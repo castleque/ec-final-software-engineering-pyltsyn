@@ -9,7 +9,7 @@ export const pagesEn = {
     factsTitle: 'Length and format',
     studyTitle: 'What you study',
     studyText: 'In two years you will go from your first lines of code to launching a finished app.',
-    studySubjects: 'Python, Java, web development, databases, networks, operating systems, testing and DevOps.',
+    studySubjects: 'Java, web development, databases, networks, operating systems, testing and DevOps.',
     studyPlan: 'All subjects by semester',
     studyTechnologies: 'Languages and tools',
     skillsTitle: 'What graduates can do',
@@ -73,7 +73,7 @@ export const pagesEn = {
       title: 'Basics',
       goal: 'You learn to think like a programmer and write your first code.',
       subjects: [
-        { name: 'Algorithms and Python', text: 'Solving problems step by step and your first programming language.' },
+        { name: 'Algorithms and Java', text: 'Solving problems step by step and your first programming language.' },
         { name: 'Git and teamwork', text: 'Storing code and working on it together with a team.' },
         { name: 'HTML, CSS, JavaScript', text: 'What websites are made of: markup, styling and behavior.' },
         { name: 'English for IT', text: 'Reading documentation and communicating in a team.' },
