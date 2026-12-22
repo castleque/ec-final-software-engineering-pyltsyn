@@ -54,16 +54,16 @@ function Roadmap() {
       <section className="roadmap">
         <div className="roadmap-program">
           <button type="button" aria-label={plan.previous} onClick={() => changeProgram(-1)}>
-            <ChevronLeft size={26} aria-hidden="true" />
+            <ChevronLeft size={36} aria-hidden="true" />
           </button>
           <div aria-live="polite">
-            <p>
-              {plan.direction} {index + 1} / {programs.length}
-            </p>
             <h2>{title}</h2>
+            <p>
+              {index + 1} / {programs.length}
+            </p>
           </div>
           <button type="button" aria-label={plan.next} onClick={() => changeProgram(1)}>
-            <ChevronRight size={26} aria-hidden="true" />
+            <ChevronRight size={36} aria-hidden="true" />
           </button>
         </div>
 

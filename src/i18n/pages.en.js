@@ -53,7 +53,6 @@ export const pagesEn = {
     title: 'Curriculum',
     lead: 'The program lasts two years: four semesters, each with a new level and its own project. Choose a year to see what you study and what you will be able to do by the end of each semester.',
     source: 'The curriculum is taken from the official college website:',
-    direction: 'Program',
     previous: 'Previous program',
     next: 'Next program',
     course: (number) => `Year ${number}`,
