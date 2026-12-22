@@ -4,96 +4,92 @@ import Card from '../components/Card.jsx'
 import Terminal from '../components/Terminal.jsx'
 import ProgramCard from '../components/ProgramCard.jsx'
 import AdmissionSteps from '../components/AdmissionSteps.jsx'
-import { stats, reasons, admissionSteps } from '../data/direction.js'
 import { programs } from '../data/programs.js'
+import { useLanguage } from '../i18n/language.js'
 
 function Home() {
+  const { text } = useLanguage()
+  const { home } = text
+
   return (
     <>
-      <title>Программная инженерия | Инженерный колледж E|C</title>
+      <title>{`${home.direction} | ${text.college}`}</title>
       <section className="hero">
         <Logo className="hero-logo" />
         <div className="hero-content">
-          <p className="hero-label">Программная инженерия</p>
-          <h1>От первой строки кода до первой работы</h1>
-          <p>Два года, четыре семестра, 70% практики в Инженерном колледже.</p>
+          <p className="hero-label">{home.direction}</p>
+          <h1>{home.title}</h1>
+          <p>{home.lead}</p>
           <Link className="button" to="/contacts">
-            Поступить
+            {home.apply}
           </Link>
         </div>
       </section>
 
       <section className="stats">
-        {stats.map((stat) => (
+        {text.stats.map((stat) => (
           <Card key={stat.id} title={stat.value} subtitle={stat.text} />
         ))}
       </section>
 
       <section className="section">
-        <h2>Почему стоит учиться здесь?</h2>
+        <h2>{home.reasonsTitle}</h2>
         <div className="cards">
-          {reasons.map((reason) => (
+          {text.reasons.map((reason) => (
             <Card key={reason.id} title={reason.title} subtitle={reason.text} />
           ))}
         </div>
       </section>
 
       <section className="section">
-        <h2>Наши направления</h2>
+        <h2>{home.programsTitle}</h2>
         <div className="programs">
           {programs.map((program) => (
             <ProgramCard
               key={program.id}
               id={program.id}
-              title={program.title}
               image={program.image}
-              short={program.short}
+              title={text.programs[program.id]?.title ?? program.title}
+              short={text.programs[program.id]?.short ?? program.short}
+              more={home.more}
             />
           ))}
         </div>
       </section>
 
       <section className="section" id="admission">
-        <h2>Четыре шага к поступлению</h2>
-        <p className="lead">
-          Решение за 7 дней. Приём заявок до 15 июля, 120 мест в наборе 2026
-          года, учёба начинается 1 сентября.
-        </p>
-        <AdmissionSteps steps={admissionSteps} />
+        <h2>{home.admissionTitle}</h2>
+        <p className="lead">{home.admissionLead}</p>
+        <AdmissionSteps
+          steps={text.admissionSteps}
+          applyText={home.applyOnline}
+          askText={home.askQuestion}
+        />
       </section>
 
       <section className="section quote">
         <img
           src="/director.jpg"
-          alt="Нурлан Шайдуллаев"
+          alt={home.directorName}
           width="600"
           height="694"
           loading="lazy"
         />
         <div className="quote-text">
-          <p>
-            «Знание без применения остаётся незавершённым. Миссия E|C — вести
-            студентов от понимания к реализации, от теории к производству и от
-            образования к осязаемым результатам».
-          </p>
-          <p className="quote-author">
-            Нурлан Шайдуллаев, генеральный директор Инженерного колледжа E|C
-          </p>
+          <p>{home.quote}</p>
+          <p className="quote-author">{home.quoteAuthor}</p>
         </div>
       </section>
 
       <section className="section try">
         <div>
-          <h2>Так выглядит первая программа</h2>
-          <p>
-            На первом семестре студенты пишут такие программы на Java. Не
-            уверены, что вам это подойдёт? Пройдите короткий тест.
-          </p>
+          <h2>{home.codeTitle}</h2>
+          <p>{home.codeText}</p>
           <Link to="/quiz" className="button-blue">
-            Пройти тест
+            {home.takeQuiz}
           </Link>
         </div>
-        <Terminal />
+        <Terminal label={home.codeLabel} />
       </section>
     </>
   )

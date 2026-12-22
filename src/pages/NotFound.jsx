@@ -1,13 +1,16 @@
 import { Link } from 'react-router'
+import { useLanguage } from '../i18n/language.js'
 
 function NotFound() {
+  const { text } = useLanguage()
+
   return (
     <section className="not-found">
-      <title>Страница не найдена | Инженерный колледж E|C</title>
-      <h1>404: такой страницы нет</h1>
-      <p className="lead">Возможно, адрес набран с ошибкой или страницу убрали.</p>
+      <title>{`${text.notFound.title} | ${text.college}`}</title>
+      <h1>{text.notFound.heading}</h1>
+      <p className="lead">{text.notFound.text}</p>
       <Link to="/" className="button-blue">
-        На главную
+        {text.notFound.home}
       </Link>
     </section>
   )

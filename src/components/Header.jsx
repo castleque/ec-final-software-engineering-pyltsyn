@@ -2,9 +2,12 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router'
 import { Menu, X } from 'lucide-react'
 import Logo from './Logo.jsx'
+import LanguageSwitch from './LanguageSwitch.jsx'
+import { useLanguage } from '../i18n/language.js'
 import { links } from '../data/links.js'
 
 function Header({ title }) {
+  const { text } = useLanguage()
   // На телефоне меню открывается кнопкой-бургером
   const [open, setOpen] = useState(false)
 
@@ -27,10 +30,12 @@ function Header({ title }) {
         <strong>{title}</strong>
       </Link>
 
+      <LanguageSwitch className="language-top" />
+
       <button
         type="button"
         className="burger"
-        aria-label={open ? 'Закрыть меню' : 'Открыть меню'}
+        aria-label={open ? text.closeMenu : text.openMenu}
         aria-expanded={open}
         onClick={() => setOpen(!open)}
       >
@@ -38,9 +43,11 @@ function Header({ title }) {
       </button>
 
       <nav className={open ? 'menu open' : 'menu'}>
+        {/* На телефоне в шапке нет места, поэтому переключатель внутри меню */}
+        <LanguageSwitch className="language-menu" />
         {links.map((link) => (
-          <NavLink key={link.to} to={link.to} onClick={() => setOpen(false)}>
-            {link.label}
+          <NavLink key={link} to={link} onClick={() => setOpen(false)}>
+            {text.menu[link]}
           </NavLink>
         ))}
       </nav>

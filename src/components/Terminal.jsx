@@ -11,7 +11,7 @@ $ java Hello.java
 Привет!
 $ `
 
-function Terminal() {
+function Terminal({ label }) {
   // Если в системе отключена анимация, сразу показываем весь текст
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -39,7 +39,7 @@ function Terminal() {
   }, [reduceMotion])
 
   return (
-    <div className="terminal" aria-label="Пример кода на Java">
+    <div className="terminal" aria-label={label}>
       <div className="terminal-top">
         <span></span>
         <span></span>

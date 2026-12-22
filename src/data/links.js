@@ -1,13 +1,13 @@
-// Пункты меню в шапке
+// Адреса пунктов меню. Названия на трёх языках — в src/i18n
 export const links = [
-  { to: '/', label: 'Главная' },
-  { to: '/about', label: 'О направлении' },
-  { to: '/plan', label: 'Учебный план' },
-  { to: '/technologies', label: 'Технологии' },
-  { to: '/teachers', label: 'Преподаватели' },
-  { to: '/career', label: 'Карьера' },
-  { to: '/projects', label: 'Проекты' },
-  { to: '/news', label: 'Новости' },
-  { to: '/quiz', label: 'Тест' },
-  { to: '/contacts', label: 'Контакты' },
+  '/',
+  '/about',
+  '/plan',
+  '/technologies',
+  '/teachers',
+  '/career',
+  '/projects',
+  '/news',
+  '/quiz',
+  '/contacts',
 ]

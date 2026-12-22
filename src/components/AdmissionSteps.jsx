@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 
 // Четыре шага поступления: что сделать и что для этого нужно
-function AdmissionSteps({ steps }) {
+function AdmissionSteps({ steps, applyText, askText }) {
   return (
     <>
       <ol className="admission-steps">
@@ -21,10 +21,10 @@ function AdmissionSteps({ steps }) {
 
       <div className="admission-actions">
         <a className="button-blue" href="https://college.edu.kg/admissions">
-          Подать заявку
+          {applyText}
         </a>
         <Link to="/contacts" className="admission-link">
-          Задать вопрос приёмной комиссии
+          {askText}
         </Link>
       </div>
     </>

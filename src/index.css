@@ -128,6 +128,76 @@ main {
   cursor: pointer;
 }
 
+/* Переключатель языков */
+.language {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.language button {
+  min-width: 44px;
+  height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.language button:hover {
+  background: var(--blue-soft);
+}
+
+.language button[aria-pressed='true'] {
+  background: var(--blue);
+  color: #ffffff;
+}
+
+.language button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.language-top {
+  margin-left: auto;
+}
+
+.language-menu {
+  display: none;
+}
+
+.language-notice {
+  margin: 0 0 24px;
+  padding: 12px 20px;
+  border-radius: 14px;
+  background: var(--blue-soft);
+  color: var(--ink);
+}
+
+@media (max-width: 600px) {
+  .language-top {
+    display: none;
+  }
+
+  .language-menu {
+    display: flex;
+    margin-bottom: 8px;
+    background: var(--bg);
+  }
+
+  .language-menu button {
+    flex: 1;
+    height: 44px;
+  }
+}
+
 /* Бургер-меню на узких экранах */
 @media (max-width: 1100px) {
   .burger {

@@ -1,36 +1,39 @@
 import { useEffect, useRef, useState } from 'react'
+import { useLanguage } from '../i18n/language.js'
 
 const emptyForm = { name: '', email: '', phone: '', message: '' }
 
-// Проверяет поля и возвращает объект с текстами ошибок
+// Проверяет поля и возвращает названия ошибок. Сами тексты — в src/i18n
 function validate(form) {
   const errors = {}
 
   if (form.name.trim() === '') {
-    errors.name = 'Введите имя'
+    errors.name = 'nameEmpty'
   }
 
   if (form.email.trim() === '') {
-    errors.email = 'Введите email'
+    errors.email = 'emailEmpty'
   } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-    errors.email = 'Email должен быть вида name@mail.com'
+    errors.email = 'emailWrong'
   }
 
   const digits = form.phone.replace(/\D/g, '')
   if (form.phone.trim() === '') {
-    errors.phone = 'Введите телефон'
+    errors.phone = 'phoneEmpty'
   } else if (!/^\+?[\d\s()-]+$/.test(form.phone) || digits.length < 9 || digits.length > 12) {
-    errors.phone = 'Телефон должен быть вида +996 555 12 34 56'
+    errors.phone = 'phoneWrong'
   }
 
   if (form.message.trim().length < 10) {
-    errors.message = 'Напишите вопрос, хотя бы 10 символов'
+    errors.message = 'messageShort'
   }
 
   return errors
 }
 
 function ContactForm() {
+  const { text } = useLanguage()
+  const labels = text.form
   const [form, setForm] = useState(emptyForm)
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(false)
@@ -65,10 +68,10 @@ function ContactForm() {
   if (sent) {
     return (
       <div className="form-success" role="status">
-        <h3 tabIndex="-1" ref={successRef}>Спасибо, вопрос отправлен!</h3>
-        <p>Мы ответим на указанный email.</p>
+        <h3 tabIndex="-1" ref={successRef}>{labels.sentTitle}</h3>
+        <p>{labels.sentText}</p>
         <button type="button" className="button-blue" onClick={() => setSent(false)}>
-          Задать ещё вопрос
+          {labels.again}
         </button>
       </div>
     )
@@ -77,31 +80,31 @@ function ContactForm() {
   return (
     <form className="form" ref={formRef} onSubmit={handleSubmit} noValidate>
       <label>
-        Имя
+        {labels.name}
         <input name="name" value={form.name} onChange={handleChange} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'name-error' : undefined} />
-        {errors.name && <span className="error" id="name-error">{errors.name}</span>}
+        {errors.name && <span className="error" id="name-error">{labels.errors[errors.name]}</span>}
       </label>
 
       <label>
-        Email
+        {labels.email}
         <input name="email" type="email" value={form.email} onChange={handleChange} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'email-error' : undefined} />
-        {errors.email && <span className="error" id="email-error">{errors.email}</span>}
+        {errors.email && <span className="error" id="email-error">{labels.errors[errors.email]}</span>}
       </label>
 
       <label>
-        Телефон
+        {labels.phone}
         <input name="phone" type="tel" value={form.phone} onChange={handleChange} placeholder="+996 555 12 34 56" aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? 'phone-error' : undefined} />
-        {errors.phone && <span className="error" id="phone-error">{errors.phone}</span>}
+        {errors.phone && <span className="error" id="phone-error">{labels.errors[errors.phone]}</span>}
       </label>
 
       <label>
-        Вопрос
+        {labels.message}
         <textarea name="message" rows="5" value={form.message} onChange={handleChange} aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? 'message-error' : undefined} />
-        {errors.message && <span className="error" id="message-error">{errors.message}</span>}
+        {errors.message && <span className="error" id="message-error">{labels.errors[errors.message]}</span>}
       </label>
 
       <button type="submit" className="button-blue">
-        Отправить вопрос
+        {labels.submit}
       </button>
     </form>
   )
