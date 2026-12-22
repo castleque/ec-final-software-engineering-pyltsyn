@@ -1763,22 +1763,88 @@ html {
    фото по очереди слева и справа, текст без подложки */
 .program-rows {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 56px;
   margin-top: 28px;
 }
 
 .program-row {
-  display: grid;
-  gap: 24px;
+  --shade: 11 21 38;
+  position: relative;
+  overflow: clip; /* не hidden: иначе высокий текст обрежется */
+  border-radius: var(--radius);
 }
 
-.program-row img {
+/* Картинка лежит под текстом. На телефоне она сверху и раскрывается вниз,
+   на компьютере — сбоку и раскрывается в сторону текста */
+.program-photo {
+  position: absolute;
+  inset: 0 0 auto;
+  overflow: hidden;
+  height: 62vw;
+  border-radius: var(--radius);
+  transition:
+    width 0.9s cubic-bezier(0.65, 0, 0.2, 1),
+    height 0.9s cubic-bezier(0.65, 0, 0.2, 1);
+}
+
+.program-photo img {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 2;
+  height: 100%;
   object-fit: cover;
-  border-radius: var(--radius);
+}
+
+/* Подложка под текстом, чтобы его было видно на любой картинке */
+.program-photo::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(var(--shade) / 0.86) 55%, rgb(var(--shade) / 0));
+  content: '';
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.program-row.on-light {
+  --shade: 255 255 255;
+}
+
+.program-row.open .program-photo {
+  height: 100%;
+}
+
+.program-row.open .program-photo::after {
+  opacity: 1;
+}
+
+.program-row-text {
+  position: relative;
+  padding: calc(62vw + 24px) 20px 28px;
+}
+
+.program-row-text :is(p, h3, .program-plan-link) {
+  transition: color 0.6s ease;
+}
+
+.program-row.on-dark :is(p, h3, .program-plan-link) {
+  color: #ffffff;
+}
+
+.program-row.on-light :is(p, h3, .program-plan-link) {
+  color: var(--ink);
+}
+
+.program-row.on-light .program-tags li {
+  background: #ffffff;
+}
+
+.program-row.on-dark .button-blue {
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.program-row.on-dark a:focus-visible {
+  outline-color: #ffffff;
 }
 
 .program-label {
@@ -1789,7 +1855,7 @@ html {
 
 .program-row h3 {
   margin: 0 0 12px;
-  font-size: clamp(28px, 3vw, 44px);
+  font-size: clamp(24px, 7vw, 28px);
   line-height: 1.12;
 }
 
@@ -1849,26 +1915,59 @@ html {
     gap: clamp(48px, 5vw, 80px);
   }
 
+  /* Высота равна половине ширины, поэтому закрытая картинка квадратная */
   .program-row {
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
+    display: flex;
     align-items: center;
+    width: 100%;
+    aspect-ratio: 2;
   }
 
-  .program-row img {
-    aspect-ratio: 1;
+  .program-photo,
+  .program-row.open .program-photo {
+    inset: 0 auto 0 0;
+    width: 50%;
+    height: 100%;
+  }
+
+  .program-photo::after {
+    background: linear-gradient(to left, rgb(var(--shade) / 0.8) 40%, rgb(var(--shade) / 0) 75%);
+  }
+
+  .program-row.open .program-photo {
+    width: 100%;
+  }
+
+  .program-row h3 {
+    font-size: clamp(28px, 3vw, 44px);
   }
 
   .program-row-text {
-    padding-inline: clamp(32px, 5.5vw, 88px) clamp(0px, 3vw, 48px);
+    width: 50%;
+    margin-left: auto;
+    padding: 24px clamp(20px, 3vw, 48px) 24px clamp(32px, 5.5vw, 88px);
   }
 
-  .program-row:nth-child(even) img {
-    order: 1;
+  .program-row:nth-child(even) .program-photo {
+    inset: 0 0 0 auto;
+  }
+
+  .program-row:nth-child(even) .program-photo::after {
+    transform: scaleX(-1);
   }
 
   .program-row:nth-child(even) .program-row-text {
-    padding-inline: clamp(0px, 3vw, 48px) clamp(32px, 5.5vw, 88px);
+    margin-inline: 0 auto;
+    padding-inline: clamp(20px, 3vw, 48px) clamp(32px, 5.5vw, 88px);
+  }
+}
+
+/* Кто отключил анимации, видит раскрытую картинку сразу, без движения */
+@media (prefers-reduced-motion: reduce) {
+  .program-photo,
+  .program-photo::after,
+  .program-row-text :is(p, h3, .program-plan-link) {
+    transition: none;
   }
 }
 

@@ -1,12 +1,32 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { ArrowDown } from 'lucide-react'
 import SlideTitle from './SlideTitle.jsx'
 
-// Большой блок направления: картинка с одной стороны, текст с другой
-function ProgramRow({ id, en, title, image, summary, tags, moreText, planText }) {
+// Большой блок направления: картинка с одной стороны, текст с другой.
+// Когда до блока долистали, картинка раскрывается на весь блок,
+// а текст становится белым или тёмным, смотря какая она
+function ProgramRow({ id, en, title, image, lightImage, summary, tags, moreText, planText }) {
+  const [open, setOpen] = useState(false)
+  const rowRef = useRef(null)
+
+  useEffect(() => {
+    // Верх блока поднялся выше 40% экрана — раскрываем, опустился обратно — сворачиваем
+    const observer = new IntersectionObserver(
+      ([entry]) => setOpen(entry.isIntersecting || entry.boundingClientRect.top < 0),
+      { rootMargin: '0px 0px -60% 0px' },
+    )
+    observer.observe(rowRef.current)
+    return () => observer.disconnect()
+  }, [])
+
+  const tone = lightImage ? 'on-light' : 'on-dark'
+
   return (
-    <article className="program-row">
-      <img src={image} alt="" width="900" height="600" loading="lazy" />
+    <article ref={rowRef} className={`program-row ${open ? `open ${tone}` : ''}`}>
+      <div className="program-photo">
+        <img src={image} alt="" width="900" height="600" loading="lazy" />
+      </div>
       <div className="program-row-text">
         <p className="program-label">{en}</p>
         <h3>{title}</h3>
