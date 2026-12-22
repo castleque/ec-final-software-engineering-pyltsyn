@@ -36,6 +36,7 @@ export const en = {
       'Decision within 7 days. Apply by July 15. There are 120 places in the 2026 intake, and classes start on September 1.',
     applyOnline: 'Apply online',
     askQuestion: 'Ask the admissions office',
+    directorTitle: 'A word from the director',
     directorName: 'Nurlan Shaidullaev',
     quote:
       '“Knowledge without application remains incomplete. The mission of E|C is to lead students from understanding to implementation, from theory to production, and from education to tangible results.”',

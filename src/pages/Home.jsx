@@ -77,15 +77,16 @@ function Home() {
         />
       </section>
 
-      <section className="section quote">
+      <section className="section study photo-right story director">
         <img
           src="/director.jpg"
           alt={home.directorName}
-          width="600"
-          height="694"
+          width="1200"
+          height="1389"
           loading="lazy"
         />
-        <div className="quote-text">
+        <div className="study-text">
+          <h2>{home.directorTitle}</h2>
           <p>{home.quote}</p>
           <p className="quote-author">{home.quoteAuthor}</p>
         </div>
