@@ -58,23 +58,25 @@ function About() {
         </div>
       </section>
 
-      {/* Фото слева стоит на месте, справа при прокрутке цифры по очереди заполняются цветом */}
-      <section className="section wide skills">
-        <img src="/students/practice.jpg" alt="" width="800" height="1000" loading="lazy" />
-        <div className="skills-list">
-          <h2>{about.skillsTitle}</h2>
-          <p className="skills-lead">{about.skillsLead}</p>
-          <ol className="skills-card">
-            {text.skills.map((skill) => (
-              <li key={skill.id} className="skill">
-                <span className="skill-number">{skill.id}</span>
-                <div className="skill-text">
-                  <h3>{skill.title}</h3>
-                  <p>{skill.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+      {/* Фото и блок стоят на месте, пока при прокрутке не закрасятся все шесть цифр */}
+      <section className="section wide skills-scroll">
+        <div className="skills">
+          <img src="/students/practice.jpg" alt="" width="800" height="1000" loading="lazy" />
+          <div className="skills-list">
+            <h2>{about.skillsTitle}</h2>
+            <p className="skills-lead">{about.skillsLead}</p>
+            <ol className="skills-card">
+              {text.skills.map((skill, index) => (
+                <li key={skill.id} className="skill" style={{ '--index': index }}>
+                  <span className="skill-number">{skill.id}</span>
+                  <div className="skill-text">
+                    <h3>{skill.title}</h3>
+                    <p>{skill.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
