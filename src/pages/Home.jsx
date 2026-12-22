@@ -4,7 +4,7 @@ import Card from '../components/Card.jsx'
 import Terminal from '../components/Terminal.jsx'
 import ProgramCard from '../components/ProgramCard.jsx'
 import AdmissionSteps from '../components/AdmissionSteps.jsx'
-import { stats, admissionSteps } from '../data/direction.js'
+import { stats, reasons, admissionSteps } from '../data/direction.js'
 import { programs } from '../data/programs.js'
 
 function Home() {
@@ -27,6 +27,15 @@ function Home() {
         {stats.map((stat) => (
           <Card key={stat.id} title={stat.value} subtitle={stat.text} />
         ))}
+      </section>
+
+      <section className="section">
+        <h2>Почему стоит учиться здесь</h2>
+        <div className="cards">
+          {reasons.map((reason) => (
+            <Card key={reason.id} title={reason.title} subtitle={reason.text} />
+          ))}
+        </div>
       </section>
 
       <section className="section">
