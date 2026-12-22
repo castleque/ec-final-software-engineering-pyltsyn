@@ -2905,7 +2905,28 @@ html {
   }
 
   .roadmap-program {
-    margin-bottom: 8px;
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+
+  /* Стрелки уже и ближе к краю, чтобы название было крупным */
+  .roadmap-program button {
+    width: 36px;
+    margin-inline: -8px;
+  }
+
+  .roadmap-program h2 {
+    font-size: clamp(17px, calc(8.8vw - 7.6px), 32px);
+    line-height: 1.15;
+  }
+
+  .roadmap-program div {
+    padding-inline: 6px;
+  }
+
+  .roadmap-program p {
+    font-size: 15px;
+    line-height: 1.3;
   }
 
   .roadmap-top {
