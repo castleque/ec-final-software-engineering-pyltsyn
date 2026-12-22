@@ -1757,7 +1757,7 @@ html {
   }
 }
 
-/* Направления на странице «О направлении»: большие ряды друг под другом,
+/* Направления на странице «О направлении»: ряды друг под другом,
    фото по очереди слева и справа, текст без подложки */
 .program-rows {
   display: grid;
@@ -1842,26 +1842,23 @@ html {
     gap: clamp(48px, 5vw, 80px);
   }
 
+  /* Горизонтальная картинка чуть уже половины, текст рядом по центру */
   .program-row {
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
+    grid-template-columns: 46fr 50fr;
+    gap: clamp(32px, 4.4vw, 76px);
     align-items: center;
   }
 
   .program-row img {
-    aspect-ratio: 1;
+    aspect-ratio: 14 / 9;
   }
 
-  .program-row-text {
-    padding-inline: clamp(32px, 5.5vw, 88px) clamp(0px, 3vw, 48px);
+  .program-row:nth-child(even) {
+    grid-template-columns: 50fr 46fr;
   }
 
   .program-row:nth-child(even) img {
     order: 1;
-  }
-
-  .program-row:nth-child(even) .program-row-text {
-    padding-inline: clamp(0px, 3vw, 48px) clamp(32px, 5.5vw, 88px);
   }
 }
 
