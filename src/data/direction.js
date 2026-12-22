@@ -61,6 +61,13 @@ export const mission = [
   },
 ]
 
+// Фото студентов с сайта колледжа: номер причины → картинка (одинаковы для всех языков)
+export const reasonImages = {
+  1: '/students/practice.jpg',
+  2: '/students/team.jpg',
+  3: '/students/students.jpg',
+}
+
 // Почему стоит учиться здесь (блок на главной). Источник: college.edu.kg
 export const reasons = [
   {

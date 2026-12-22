@@ -6,6 +6,7 @@ import ProgramCard from '../components/ProgramCard.jsx'
 import QuizCard from '../components/QuizCard.jsx'
 import AdmissionSteps from '../components/AdmissionSteps.jsx'
 import { programs } from '../data/programs.js'
+import { reasonImages } from '../data/direction.js'
 import { useLanguage } from '../i18n/language.js'
 
 function Home() {
@@ -37,7 +38,12 @@ function Home() {
         <h2>{home.reasonsTitle}</h2>
         <div className="cards">
           {text.reasons.map((reason) => (
-            <Card key={reason.id} title={reason.title} subtitle={reason.text} />
+            <Card
+              key={reason.id}
+              title={reason.title}
+              subtitle={reason.text}
+              image={reasonImages[reason.id]}
+            />
           ))}
         </div>
       </section>
