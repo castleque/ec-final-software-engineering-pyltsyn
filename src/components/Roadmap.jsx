@@ -2,27 +2,31 @@ import { useEffect, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { programs } from '../data/programs.js'
 import { useLanguage } from '../i18n/language.js'
+import { subjectTexts } from '../i18n/subjects.js'
 
 const courses = [1, 2]
 
 // Возвращает семестры направления в одном виде: { course, subjects: [{ name, text }] }
-function getSemesters(program, text) {
+function getSemesters(program, text, language) {
   // У программной инженерии есть подробный план с пояснениями
   if (program.id === 'software-engineering') {
     return text.semesters
   }
 
-  // У остальных направлений — только названия предметов
+  // У остальных направлений названия и пояснения лежат отдельно, но в одном порядке
   const semesters = text.programDetails[program.id]?.semesters ?? program.semesters
-  return semesters.map((semester) => ({
+  return semesters.map((semester, semesterIndex) => ({
     ...semester,
     course: semester.id <= 2 ? 1 : 2,
-    subjects: semester.subjects.map((name) => ({ name })),
+    subjects: semester.subjects.map((name, subjectIndex) => ({
+      name,
+      text: subjectTexts[language][program.id][semesterIndex][subjectIndex],
+    })),
   }))
 }
 
 function Roadmap() {
-  const { text } = useLanguage()
+  const { language, text } = useLanguage()
   const { plan } = text
 
   // Номер направления в списке: 0 — программная инженерия, наша тема
@@ -40,7 +44,7 @@ function Roadmap() {
 
   const program = programs[index]
   const title = text.programs[program.id]?.title ?? program.title
-  const visibleSemesters = getSemesters(program, text).filter(
+  const visibleSemesters = getSemesters(program, text, language).filter(
     (semester) => semester.course === course,
   )
 
